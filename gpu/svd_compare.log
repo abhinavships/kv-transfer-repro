@@ -1,0 +1,5 @@
+rank   64  ordinary K 0.251 V 0.144   data-aware K 0.823 V 0.553
+rank  128  ordinary K 0.499 V 0.332   data-aware K 0.903 V 0.699
+rank  256  ordinary K 0.723 V 0.558   data-aware K 0.957 V 0.835
+rank  384  ordinary K 0.839 V 0.706   data-aware K 0.978 V 0.903
+rank  512  ordinary K 0.907 V 0.812   data-aware K 0.989 V 0.944

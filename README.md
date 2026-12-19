@@ -32,6 +32,18 @@ On 0.6B -> 1.7B at rank 256, both versions are the same size, 31% of the full ma
 data-aware SVD **88%**, and the full map 87% (n=60). On 1.7B -> 14B, data-aware rank 512 has 46% fewer numbers than the full map, for a
 KL of 0.081 against 0.073, and still finds 100% of codes at 8K tokens (n=50).
 
+The advantage also shows up on the trained 14B map. This is the share of the map's output that survives on 16 documents neither method
+has seen (`gpu/svd_compare.py`):
+
+| rank | ordinary, keys / values | data-aware, keys / values |
+|---:|---:|---:|
+| 128 | 50% / 33% | 90% / 70% |
+| 256 | 72% / 56% | 96% / 84% |
+| 512 | 91% / 81% | 99% / 94% |
+
+That measures reconstruction, which is what data-aware SVD optimises, not answers. `gpu/stage6.py` is the test on real tasks; it has
+not been run yet.
+
 What SVD does *not* explain is most of the speed. On the 14B pair it gives 1.48x by itself, but 16-bit maths gives 3.03x by itself
 and 3.22x with SVD:
 
