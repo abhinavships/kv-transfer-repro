@@ -13,7 +13,47 @@ on QuALITY's long articles (14B 80.0, 1.7B 58.0). Most of the speedup over the f
 from SVD. On QuALITY, giving the 14B 512 tokens picked by keyword matching scores 66.1%, which is within the margin of error of the
 transfer. If the question is transferred too, the result does not beat the 1.7B alone.
 
-`demo/index.html` is an illustrated explainer with recorded answers (built by `python demo/build.py`).
+**[Try the interactive explainer](https://abhinavships.github.io/kv-transfer-repro/demo/)**: how it works from the basics, with a
+speed race, an SVD slider and recorded answers.
+
+![Time to first token by context length: transfer is 1.5x faster at 1K tokens and 3.7x faster at 32K](results/charts/latency.png)
+
+## SVD: what you keep matters more than how much
+
+The map that translates one model's memory into the other's is large: 1.01 billion numbers for 1.7B -> 14B. SVD can shrink it, but the
+obvious way fails.
+
+- **Ordinary SVD** keeps the directions with the biggest *weights*. It never looks at real text.
+- **Data-aware SVD** (reduced-rank regression) runs real text through the map and keeps the directions that change its *output* most.
+
+![Left: data-aware SVD at rank 256 finds 88% of codes while ordinary SVD finds none. Right: error against map size on the 14B pair](results/charts/svd.png)
+
+On 0.6B -> 1.7B at rank 256, both versions are the same size, 31% of the full map. Ordinary SVD finds **0%** of hidden 5-digit codes,
+data-aware SVD **88%**, and the full map 87% (n=60). On 1.7B -> 14B, data-aware rank 512 has 46% fewer numbers than the full map, for a
+KL of 0.081 against 0.073, and still finds 100% of codes at 8K tokens (n=50).
+
+What SVD does *not* explain is most of the speed. On the 14B pair it gives 1.48x by itself, but 16-bit maths gives 3.03x by itself
+and 3.22x with SVD:
+
+![Time to first token at 8K tokens for each combination of SVD and 16-bit maths](results/charts/speed_breakdown.png)
+
+Two limits. The 0% against 88% comparison is from the small pair; on an early, untrained 14B map at rank 256 the two kinds of SVD were
+much closer and both did badly (`gpu/run.log`). And low-rank regression is a known technique; I have not seen it used on these maps,
+but I have not done a full literature review.
+
+## Results at a glance
+
+![Accuracy by benchmark for the 1.7B alone, the transfer and the 14B alone](results/charts/quality.png)
+
+Left: the rank-512 map, with the question read by the 14B. Right: an earlier, stricter test of the uncompressed map with the question
+transferred too. It fails there: no better than the 1.7B alone on ARC, and worse on RACE.
+
+![5-digit codes found by context length](results/charts/recall.png)
+
+Bars are 95% intervals, n=50 per point. Training the map is what makes recall hold up at longer contexts. The rank-512 map was tested
+at 8K and 16K only.
+
+Charts are drawn from the result files by `results/plots.py`; the demo page by `demo/build.py`.
 
 ## Method
 

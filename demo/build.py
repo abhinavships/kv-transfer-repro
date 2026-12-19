@@ -18,7 +18,9 @@ if "--stub" in sys.argv: demo, abl = [dict(question="Stand-in question?", refere
 else:
     demo = json.loads((S4 / "stage5.json").read_text())["demo"]; b = json.loads((S4 / "ablate.json").read_text()); v = lambda k: med(b[k + "|8192"])
     abl = [["Large model reads it all", v("native 14B"), 0, 1], ["Full translator, 32-bit", v("full, fp32"), 0, 0], ["Full translator, 16-bit", v("full, bf16"), 0, 0], ["SVD translator, 32-bit", v("rank 512, fp32"), 0, 0], ["SVD translator, 16-bit", v("rank 512, bf16"), 1, 0]]
-D = dict(ttft=ttft, acc=a, ctl=a[1]["ctl"], rec=rec, kl=kl, ranks=list(var), vk=[v[0] for v in var.values()], vv=[v[1] for v in var.values()], demo=demo, abl=abl, start=min(10, len(demo) - 1))
+low = (R / 'results/mac/lowrank.log').read_text(); code = lambda k: round(100 * float(re.search(rf'^{k}\s+[\d.]+\s+[\d.]+\s+([\d.]+)', low, re.M).group(1)))
+svc = [['Biggest numbers (ordinary SVD)', code('svd r=256')], ['What matters on real text (ours)', code('data r=256')], ['Full version, over 3 times the size', code('full')]]
+D = dict(ttft=ttft, acc=a, ctl=a[1]["ctl"], rec=rec, kl=kl, ranks=list(var), vk=[v[0] for v in var.values()], vv=[v[1] for v in var.values()], demo=demo, abl=abl, start=min(10, len(demo) - 1), svc=svc)
 q5 = json.loads((S4 / 'stage5.json').read_text())['QuALITY']; pct = lambda k: f'{100 * st.mean(q5[k]):.1f}'
 p = (R / "demo/page.html").read_text().replace("/*DATA*/null", json.dumps(D).replace("<", "\\u003c")).replace("<!--X32-->", f"{ttft[-1]['nat']/ttft[-1]['our']:.1f}").replace("<!--NDEMO-->", str(len(demo))).replace("<!--EX-->", pct("14B, excerpts only")).replace("<!--OU-->", pct("transfer"))
 (R / "demo/index.html").write_text(p); print("built", len(p), "kl", kl, "rec", rec, "abl", abl); print([{k: v for k, v in x.items()} for x in a])
