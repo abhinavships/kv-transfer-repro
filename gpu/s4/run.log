@@ -1,0 +1,37 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+14:35:35 loaded NVIDIA A100 80GB PCIe
+14:35:45 val KL rank 512 fp32: 0.0811
+14:35:54 val KL rank 512 bf16: 0.0810
+14:36:03 val KL rank 384 fp32: 0.0882
+14:36:11 val KL rank 384 bf16: 0.0881
+14:36:20 val KL rank 256 fp32: 0.1089
+14:36:28 val KL rank 256 bf16: 0.1087
+14:36:37 val KL rank 128 fp32: 0.1817
+14:36:44 val KL rank 128 bf16: 0.1817
+14:36:45 PART 1: TTFT
+14:36:49   TTFT   1024 native 14B                 206.6 ms  1.00x
+14:36:49   TTFT   1024 SVD 512                    135.3 ms  1.53x
+14:36:49   TTFT   1024 SVD 256                    134.8 ms  1.53x
+14:36:49   TTFT   1024 (1.7B prefill only)         30.3 ms  6.82x
+14:37:09   TTFT   8192 native 14B                1363.3 ms  1.00x
+14:37:09   TTFT   8192 SVD 512                    424.8 ms  3.21x
+14:37:09   TTFT   8192 SVD 256                    406.8 ms  3.35x
+14:37:09   TTFT   8192 (1.7B prefill only)        231.8 ms  5.88x
+14:38:46   TTFT  32768 native 14B                7048.4 ms  1.00x
+14:38:46   TTFT  32768 SVD 512                   1885.7 ms  3.74x
+14:38:46   TTFT  32768 SVD 256                   1812.3 ms  3.89x
+14:38:46   TTFT  32768 (1.7B prefill only)       1389.6 ms  5.07x
+14:38:46 PART 2: retrain rank 512
+14:39:11 train step 0 val KL 0.0810
+14:39:47 train step 5 loss 0.0564 val KL 0.0809 lr x1.00 (61s)
+14:41:17 train step 20 loss 0.1087 val KL 0.0814 lr x1.00 (151s)
+14:43:10 train step 40 loss 0.0650 val KL 0.0828 lr x1.00 (264s)
+14:45:03 train step 60 loss 0.0709 val KL 0.0828 lr x1.00 (377s)
+14:46:58 train step 80 loss 0.0825 val KL 0.0809 lr x1.00 (491s)
+14:48:47 train step 100 loss 0.0650 val KL 0.0799 lr x1.00 (601s)
+14:50:34 train step 120 loss 0.0605 val KL 0.0802 lr x1.00 (708s)
+14:52:26 train step 140 loss 0.0497 val KL 0.0803 lr x1.00 (819s)
+14:54:16 train step 160 loss 0.0673 val KL 0.0798 lr x1.00 (929s)
+14:56:16 train step 180 loss 0.0771 val KL 0.0794 lr x1.00 (1050s)
+14:58:12 train step 200 loss 0.1000 val KL 0.0790 lr x1.00 (1166s)
+15:00:09 train step 220 loss 0.0529 val KL 0.0789 lr x1.00 (1283s)

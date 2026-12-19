@@ -1,0 +1,20 @@
+1024: native 273 ms, 1.7B prefill 35 ms (ceiling 7.69x)
+   K=12 r=512: 180 ms 1.51x
+   K=12 r=256: 137 ms 1.99x
+   K=12 r=128: 143 ms 1.91x
+   K=8 r=256: 178 ms 1.53x
+   K=4 r=256: 183 ms 1.49x
+8192: native 2157 ms, 1.7B prefill 324 ms (ceiling 6.66x)
+   K=12 r=512: 551 ms 3.92x
+   K=12 r=256: 528 ms 4.08x
+   K=12 r=128: 514 ms 4.20x
+   K=8 r=256: 515 ms 4.19x
+   K=4 r=256: 497 ms 4.34x
+32768: native 11346 ms, 1.7B prefill 2126 ms (ceiling 5.34x)
+   K=12 r=512: 2805 ms 4.05x
+   K=12 r=256: 2686 ms 4.22x
+   K=12 r=128: 2624 ms 4.32x
+   K=8 r=256: 2620 ms 4.33x
+   K=4 r=256: 2536 ms 4.47x
+train sample at 6144: 2.6s, peak 57 GB, grads ok True
+PROBE DONE

@@ -21,6 +21,23 @@ scores *below the 1.7B alone* on ARC and RACE. Getting speed and quality togethe
 - "21/28 layers" runs only the first 21 source layers. "SVD r" compresses the maps to rank r; "query SVD" weights that
   compression by what the target's attention reads. K512/V256 means rank 512 for keys and 256 for values.
 
+## Results: stage 4, compressed map (in progress)
+
+The trained 12-layer map is factored to rank 512 with an SVD of its outputs on calibration text (`gpu/compress_local.py`, runs on
+a Mac) and applied in bf16. Time to first token on an A100 80GB PCIe at 300W, median of 5 timed runs (`gpu/s4/run.log`):
+
+| context tokens | native 14B | rank 512 | rank 256 | stage 2 map, uncompressed |
+|---:|---:|---:|---:|---:|
+| 1024 | 206.6 ms | 135.3 ms (1.53x) | 134.8 ms (1.53x) | 0.91x |
+| 8192 | 1363.3 ms | 424.8 ms (3.21x) | 406.8 ms (3.35x) | 1.02x |
+| 32768 | 7048.4 ms | 1885.7 ms (3.74x) | 1812.3 ms (3.89x) | 1.27x |
+
+The last column is from the separate stage 2 run; part of the gain is bf16 rather than the lower rank. Validation KL is 0.081 at
+rank 512 and 0.109 at rank 256, against 0.073 uncompressed. **Accuracy of the compressed map is not measured yet.** Targets set
+before the run: at least 2x at 8K, 80% on RACE with the passage transferred, and 80% of codes at 8K.
+
+`gpu/s4/probe.log` has higher ratios (about 4x at 8K) from a card capped at 175W with random weights. Do not quote those.
+
 ## Results: stage 2, 12 source layers + KL training (1.7B -> 14B, A100 80GB)
 
 Source: `gpu/s2/run.log`, `stage2.json`, `run3.log`, `stage3.json`. K was chosen by KL on web validation text, not on benchmarks.
