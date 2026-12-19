@@ -12,3 +12,7 @@ gpu/bench.json
 instance_id
 offers
 ssh.sh
+gpu/quality.json
+# model maps (GB-sized)
+gpu/maps/
+*.part

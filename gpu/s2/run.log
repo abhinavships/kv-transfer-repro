@@ -1,0 +1,91 @@
+11:53:24 docs 3011
+11:53:57 STEP 1: web validation KL by source layers {4: 0.2038, 8: 0.1596, 12: 0.1428} -> K = 12
+11:53:57 STEP 2: KL training
+11:54:07 train step 0 val KL 0.1428
+11:54:46 train step 5 loss 0.3496 val KL 0.1372 (39s)
+11:55:51 train step 20 loss 0.0719 val KL 0.0909 (104s)
+11:57:18 train step 40 loss 0.0965 val KL 0.0875 (191s)
+11:58:41 train step 60 loss 0.0835 val KL 0.0854 (274s)
+12:00:01 train step 80 loss 0.1383 val KL 0.0832 (354s)
+12:01:25 train step 100 loss 0.0638 val KL 0.0828 (438s)
+12:02:52 train step 120 loss 0.0554 val KL 0.0814 (525s)
+12:04:19 train step 140 loss 0.0567 val KL 0.0779 (612s)
+12:05:44 train step 160 loss 0.0784 val KL 0.0780 (697s)
+12:07:12 train step 180 loss 0.0884 val KL 0.0766 (785s)
+12:08:38 train step 200 loss 0.1432 val KL 0.0776 (872s)
+12:10:02 train step 220 loss 0.0661 val KL 0.0762 (955s)
+12:11:28 train step 240 loss 0.0729 val KL 0.0767 (1041s)
+12:12:53 train step 260 loss 0.0607 val KL 0.0754 (1126s)
+12:14:21 train step 280 loss 0.0727 val KL 0.0746 (1214s)
+12:15:45 train step 300 loss 0.0579 val KL 0.0741 (1298s)
+12:17:07 train step 320 loss 0.0478 val KL 0.0737 (1380s)
+12:18:34 train step 340 loss 0.0601 val KL 0.0734 (1467s)
+12:19:56 train step 360 loss 0.0611 val KL 0.0734 (1549s)
+12:21:21 train step 380 loss 0.0561 val KL 0.0733 (1635s)
+12:22:49 train step 400 loss 0.0860 val KL 0.0732 (1722s)
+12:22:58 scored ARC-Challenge 0/500
+12:23:41 scored ARC-Challenge 100/500
+12:24:22 scored ARC-Challenge 200/500
+12:25:04 scored ARC-Challenge 300/500
+12:25:45 scored ARC-Challenge 400/500
+12:26:26   ARC-Challenge native 14B                 acc  92.6  vs 14B  +0.0  vs 1.7B +20.8 +- 3.9
+12:26:26   ARC-Challenge small 1.7B alone           acc  71.8  vs 14B -20.8  vs 1.7B  +0.0 +- 0.0
+12:26:26   ARC-Challenge ridge K=4                  acc  65.2  vs 14B -27.4  vs 1.7B  -6.6 +- 3.9
+12:26:26   ARC-Challenge ridge K=8                  acc  68.8  vs 14B -23.8  vs 1.7B  -3.0 +- 3.4
+12:26:26   ARC-Challenge ridge K=12                 acc  70.2  vs 14B -22.4  vs 1.7B  -1.6 +- 3.5
+12:26:26   ARC-Challenge K=12 + KL training         acc  71.8  vs 14B -20.8  vs 1.7B  +0.0 +- 3.2
+12:26:26 scored RACE-high 0/500
+12:27:26 scored RACE-high 100/500
+12:28:24 scored RACE-high 200/500
+12:29:23 scored RACE-high 300/500
+12:30:37 scored RACE-high 400/500
+12:31:37   RACE-high native 14B                 acc  89.0  vs 14B  +0.0  vs 1.7B +15.8 +- 3.9
+12:31:37   RACE-high small 1.7B alone           acc  73.2  vs 14B -15.8  vs 1.7B  +0.0 +- 0.0
+12:31:37   RACE-high ridge K=4                  acc  57.2  vs 14B -31.8  vs 1.7B -16.0 +- 3.9
+12:31:37   RACE-high ridge K=8                  acc  61.6  vs 14B -27.4  vs 1.7B -11.6 +- 3.6
+12:31:37   RACE-high ridge K=12                 acc  60.6  vs 14B -28.4  vs 1.7B -12.6 +- 3.7
+12:31:37   RACE-high K=12 + KL training         acc  62.4  vs 14B -26.6  vs 1.7B -10.8 +- 3.5
+12:31:37 scored HellaSwag 0/500
+12:33:25 scored HellaSwag 100/500
+12:35:14 scored HellaSwag 200/500
+12:37:03 scored HellaSwag 300/500
+12:38:51 scored HellaSwag 400/500
+12:40:34   HellaSwag native 14B                 acc  63.4  vs 14B  +0.0  vs 1.7B +18.8 +- 3.9
+12:40:34   HellaSwag small 1.7B alone           acc  44.6  vs 14B -18.8  vs 1.7B  +0.0 +- 0.0
+12:40:34   HellaSwag ridge K=4                  acc  54.2  vs 14B  -9.2  vs 1.7B  +9.6 +- 3.6
+12:40:34   HellaSwag ridge K=8                  acc  55.0  vs 14B  -8.4  vs 1.7B +10.4 +- 3.6
+12:40:34   HellaSwag ridge K=12                 acc  55.4  vs 14B  -8.0  vs 1.7B +10.8 +- 3.6
+12:40:34   HellaSwag K=12 + KL training         acc  55.8  vs 14B  -7.6  vs 1.7B +11.2 +- 3.6
+12:45:41   recall@1024 native 14B                 codes 1.00 words 1.00
+12:45:41   recall@1024 small 1.7B alone           codes 1.00 words 1.00
+12:45:41   recall@1024 ridge K=4                  codes 0.04 words 0.86
+12:45:41   recall@1024 ridge K=8                  codes 0.46 words 1.00
+12:45:41   recall@1024 ridge K=12                 codes 0.56 words 1.00
+12:45:41   recall@1024 K=12 + KL training         codes 0.98 words 1.00
+12:53:35   recall@4096 native 14B                 codes 1.00 words 1.00
+12:53:35   recall@4096 small 1.7B alone           codes 1.00 words 1.00
+12:53:35   recall@4096 ridge K=4                  codes 0.02 words 0.48
+12:53:35   recall@4096 ridge K=8                  codes 0.32 words 0.96
+12:53:35   recall@4096 ridge K=12                 codes 0.52 words 0.98
+12:53:35   recall@4096 K=12 + KL training         codes 0.98 words 1.00
+13:05:53   recall@8192 native 14B                 codes 1.00 words 1.00
+13:05:53   recall@8192 small 1.7B alone           codes 1.00 words 1.00
+13:05:53   recall@8192 ridge K=4                  codes 0.00 words 0.16
+13:05:53   recall@8192 ridge K=8                  codes 0.08 words 0.68
+13:05:53   recall@8192 ridge K=12                 codes 0.28 words 0.82
+13:05:53   recall@8192 K=12 + KL training         codes 0.90 words 1.00
+13:05:53 beats the 1.7B alone on ARC and RACE: {'ridge K=4': False, 'ridge K=8': False, 'ridge K=12': False, 'K=12 + KL training': False}
+13:05:53 STEP 3: pass mark NOT met, SVD and layer skipping not retried
+13:05:53 TTFT
+13:05:55     1024 native 14B                     195.4 ms  1.00x
+13:05:55     1024 K=12 + KL training             215.3 ms  0.91x
+13:06:02     4096 native 14B                     682.9 ms  1.00x
+13:06:02     4096 K=12 + KL training             628.5 ms  1.09x
+13:06:16     8192 native 14B                    1362.6 ms  1.00x
+13:06:16     8192 K=12 + KL training            1339.4 ms  1.02x
+13:06:43    16384 native 14B                    2944.5 ms  1.00x
+13:06:43    16384 K=12 + KL training            2420.2 ms  1.22x
+13:07:45    32768 native 14B                    6947.7 ms  1.00x
+13:07:45    32768 K=12 + KL training            5475.2 ms  1.27x
+13:07:45 ALL DONE
+EXIT CODE 0

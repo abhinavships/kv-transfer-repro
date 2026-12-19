@@ -7,8 +7,10 @@ It is based on [arXiv 2608.03893](https://arxiv.org/abs/2608.03893) ("Cross-Mode
 Linear Mapping for Prefill Reuse") and OneTriangle's public post on cache transfer. It is not affiliated with either, uses far
 smaller samples, and does not claim to match or beat their results. AI tools helped build the code and this write-up.
 
-**Short version:** transfer cuts time to first token, but it loses a lot of quality. On Qwen3-1.7B -> 14B, the plain 4-layer
-ridge map scores *below simply using the 1.7B* on ARC and RACE. Planted-fact recall fades as the context grows.
+**Short version (Qwen3-1.7B -> 14B):** a 12-layer ridge map plus rank-16 KL training gives useful quality when the 14B reads the
+question itself and only the passage is transferred: 84.8% on RACE vs 72.8% for the 1.7B alone and 88.8% for the native 14B. But
+that map is so large that it is barely faster than native prefill (1.02x at 8K tokens). The fast 4-layer ridge map (2.69x at 8K)
+scores *below the 1.7B alone* on ARC and RACE. Getting speed and quality together is the open problem here.
 
 ## Method
 
@@ -19,7 +21,45 @@ ridge map scores *below simply using the 1.7B* on ARC and RACE. Planted-fact rec
 - "21/28 layers" runs only the first 21 source layers. "SVD r" compresses the maps to rank r; "query SVD" weights that
   compression by what the target's attention reads. K512/V256 means rank 512 for keys and 256 for values.
 
-## Results: Qwen3-1.7B -> 14B (A40)
+## Results: stage 2, 12 source layers + KL training (1.7B -> 14B, A100 80GB)
+
+Source: `gpu/s2/run.log`, `stage2.json`, `run3.log`, `stage3.json`. K was chosen by KL on web validation text, not on benchmarks.
+
+**Passage transferred, question and options read natively by the 14B** (RACE-high, n=500, +- is a 95% interval):
+
+| | accuracy | vs 1.7B alone |
+|---|---:|---:|
+| native 14B | 88.8 | +16.0 +- 3.9 |
+| transfer, 12 layers + KL training | 84.8 | +12.0 +- 3.7 |
+| transfer, 12-layer ridge | 80.8 | +8.0 +- 4.2 |
+| 1.7B alone | 72.8 | |
+| 14B with no passage (control) | 67.0 | -5.8 +- 5.0 |
+
+This protocol was designed *after* the stricter one below failed, so read both.
+
+**Everything transferred, including the question** (n=500 each; only "Answer:" is native). The pass mark set beforehand was to beat
+the 1.7B alone on both ARC and RACE. **It was not met:**
+
+| | ARC-Challenge | RACE-high | HellaSwag |
+|---|---:|---:|---:|
+| native 14B | 92.6 | 89.0 | 63.4 |
+| 1.7B alone | 71.8 | 73.2 | 44.6 |
+| ridge, 4 layers | 65.2 | 57.2 | 54.2 |
+| ridge, 8 layers | 68.8 | 61.6 | 55.0 |
+| ridge, 12 layers | 70.2 | 60.6 | 55.4 |
+| 12 layers + KL training | 71.8 | 62.4 | 55.8 |
+
+Planted-fact recall, codes / words (n=50 each; training prefixes were 128 to 2048 tokens). Both native models score 1.00 throughout:
+
+| context tokens | ridge, 4 layers | ridge, 12 layers | 12 layers + KL training |
+|---:|---:|---:|---:|
+| 1024 | 0.04 / 0.86 | 0.56 / 1.00 | 0.98 / 1.00 |
+| 4096 | 0.02 / 0.48 | 0.52 / 0.98 | 0.98 / 1.00 |
+| 8192 | 0.00 / 0.16 | 0.28 / 0.82 | 0.90 / 1.00 |
+
+Time to first token, 12 layers + KL training vs native 14B: 0.91x at 1K, 1.09x at 4K, 1.02x at 8K, 1.22x at 16K, 1.27x at 32K.
+
+## Results: stage 1, 4 source layers (1.7B -> 14B, A40)
 
 Source: `gpu/run.log` and `gpu/results.json`. The +- values are 95% intervals.
 
@@ -50,7 +90,7 @@ KL from native 14B on held-out web text (n=60 documents): 1.7B alone 0.615 +- 0.
 21/28 layers 0.204 +- 0.036. Better KL than the 1.7B did not mean better ARC or RACE accuracy.
 
 Planted-fact recall at 1024 tokens (n=50 codes, 50 words): native 14B and the 1.7B alone get 1.00 on both. The full map gets
-**0.04 on 5-digit codes** and 0.84 on words. The log ends there, so there are no longer-context recall results for this pair.
+**0.04 on 5-digit codes** and 0.84 on words. I stopped that run there; stage 2 covers longer contexts.
 
 ## Results: Qwen3-0.6B -> 1.7B (Mac)
 
@@ -95,7 +135,8 @@ Time to first token, median of 3 timed runs:
   It gave the mapped cache 0.08 on words; looking for the answer in the first 12 generated tokens gives 0.87. Codes were 0.82
   both times (n=100 each; `recall_v1_strict_scoring.log` and `recall.log` in `results/mac/`).
 
-**Stage 2 is unfinished.** The 2e-4 run was still training at the time of this commit, so its results are not reported here.
+- **Better KL was not better accuracy.** KL training halved validation KL (0.143 to 0.073) but moved the everything-transferred
+  ARC and RACE scores by under 2 points.
 
 ## Caveats
 
@@ -125,7 +166,8 @@ pip install "transformers==5.23.0" accelerate numpy              # plus a CUDA b
 cd gpu
 python kv14b.py --tiny           # small CPU smoke test with random weights
 python kv14b.py                  # stage 1
-python stage2.py                 # stage 2
+python stage2.py                 # stage 2 (80GB card)
+python stage3.py                 # passage-only transfer, reuses stage 2's maps
 ```
 
 `gpu/remote_run.sh`, `gpu/watch.sh` and the scripts in `gpu/s2/` are the wrappers I used on a rented Vast.ai machine. They

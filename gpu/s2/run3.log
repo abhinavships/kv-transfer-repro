@@ -1,0 +1,12 @@
+13:08:11 scored RACE split 0/500
+13:08:58 scored RACE split 100/500
+13:09:43 scored RACE split 200/500
+13:10:29 scored RACE split 300/500
+13:11:16 scored RACE split 400/500
+13:12:03   RACE-split native 14B                         acc  88.8  vs 1.7B +16.0 +- 3.9  vs no passage +21.8 +- 4.2
+13:12:03   RACE-split small 1.7B alone                   acc  72.8  vs 1.7B  +0.0 +- 0.0  vs no passage  +5.8 +- 5.0
+13:12:03   RACE-split 14B, question only (no passage)    acc  67.0  vs 1.7B  -5.8 +- 5.0  vs no passage  +0.0 +- 0.0
+13:12:03   RACE-split ridge K=12                         acc  80.8  vs 1.7B  +8.0 +- 4.2  vs no passage +13.8 +- 4.5
+13:12:03   RACE-split K=12 + KL training                 acc  84.8  vs 1.7B +12.0 +- 3.7  vs no passage +17.8 +- 4.4
+13:12:03 STAGE3 DONE
+S3EXIT 0
