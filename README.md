@@ -24,7 +24,7 @@ scores *below the 1.7B alone* on ARC and RACE. Getting speed and quality togethe
 ## Results: stage 4, compressed map (in progress)
 
 The trained 12-layer map is factored to rank 512 with an SVD of its outputs on calibration text (`gpu/compress_local.py`, runs on
-a Mac) and applied in bf16. Time to first token on an A100 80GB PCIe at 300W, median of 5 timed runs (`gpu/s4/run.log`):
+a Mac) and applied in bf16. Time to first token on an A100 80GB PCIe at 300W, median of 7 timed runs (`gpu/s4/run.log`):
 
 | context tokens | native 14B | rank 512 | rank 256 | stage 2 map, uncompressed |
 |---:|---:|---:|---:|---:|
