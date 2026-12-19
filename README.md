@@ -188,6 +188,22 @@ Time to first token, median of 3 timed runs:
 | 8192 | 5.265 s | 4.355 s (1.21x) | 3.050 s (1.73x) |
 | 16384 | 14.296 s | 13.536 s (1.06x) | 9.419 s (1.52x) |
 
+## Compared with OneTriangle's published results
+
+Not a head-to-head: different models, GPUs and question sets. Their figures are from their
+[post](https://onetriangle.ai/blog/cache-transfer) and site, read on 2026-12-19; some of their latency figures are projections.
+
+| | OneTriangle | this repo |
+|---|---|---|
+| Qwen3 1.7B -> 14B speedup | 3.0-4.0x (H100) | 3.2x at 8K, 3.7x at 32K (A100) |
+| QuALITY: small / transfer / large | 78 / 84 / 94 (4B -> 27B, n=100) | 58.0 / 69.6 / 80.0 (1.7B -> 14B, n=345) |
+| ARC-Challenge: small / transfer / large | 68 / 94 / 99 (n=100) | 71.8 / 71.8 / 92.6 (question transferred too, uncompressed map) |
+| maths, reasoning, code | reported | not tested |
+| longest quality test | about 150K tokens | 16K tokens |
+
+They state that their maps run in fp32. Here, bf16 gave the same validation KL as fp32 at rank 512 (0.0810 vs 0.0811) and cut total
+time to first token at 8K from 920 ms to 424 ms. I have not tested whether that holds for their models or pipeline.
+
 ## What went wrong
 
 - **Recall fades with context length.** On the Mac pair, the full map falls from 0.84 at 1024 tokens to 0.16 at 8192 (n=25 per
