@@ -1,0 +1,16 @@
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1955.26it/s]
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 2058.05it/s]
+calib 0 9.8GB
+calib 50 9.9GB
+calib 100 9.9GB
+calib 150 9.9GB
+calib 200 9.9GB
+calib 250 9.9GB
+arm                            word  digits   exact match, n=100 each
+native 1.7B                    1.00    1.00
+source 0.6B alone              1.00    1.00
+tail 128 only                  0.00    0.00
+mapped                         0.08    0.82
+mapped + native tail 128       0.11    0.84
+mapped K, native V             0.25    0.96
+native K, mapped V             1.00    1.00

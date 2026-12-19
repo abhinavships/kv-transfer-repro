@@ -1,0 +1,143 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+10:20:59 loaded 28 40 NVIDIA A40
+10:21:05 docs 1006
+10:21:06 round-trip max logit error 0.0
+10:21:06 strip-RoPE error vs raw keys 0.04684257507324219
+10:21:07 calib 0/500 42.1GB
+10:21:37 calib 50/500 42.1GB
+10:22:07 calib 100/500 42.1GB
+10:22:36 calib 150/500 42.1GB
+10:23:07 calib 200/500 42.1GB
+10:23:37 calib 250/500 42.1GB
+10:24:07 calib 300/500 42.1GB
+10:24:37 calib 350/500 42.1GB
+10:25:07 calib 400/500 42.1GB
+10:25:37 calib 450/500 42.1GB
+10:26:28 fit 322s
+10:29:38 params M {'full map': 336, 'plain SVD 256': 105, 'data SVD 256': 105, 'query SVD 256': 105, 'query SVD 512': 210, '21/28 layers': 436, '21/28 + query SVD 512': 260, '21/28 + query SVD K512/V256': 195}
+10:29:38 PART 1: TTFT
+10:29:52     1024 native 14B                         360.4 ms   1.00x
+10:29:52     1024 full map                           222.9 ms   1.62x
+10:29:52     1024 plain SVD 256                      199.8 ms   1.80x
+10:29:52     1024 data SVD 256                       199.8 ms   1.80x
+10:29:52     1024 query SVD 256                      199.5 ms   1.81x
+10:29:52     1024 query SVD 512                      210.7 ms   1.71x
+10:29:52     1024 21/28 layers                       225.8 ms   1.60x
+10:29:52     1024 21/28 + query SVD 512              199.7 ms   1.80x
+10:29:52     1024 21/28 + query SVD K512/V256        193.1 ms   1.87x
+10:29:52     1024 (source prefill only)               54.9 ms   6.57x
+10:30:11     2048 native 14B                         655.2 ms   1.00x
+10:30:11     2048 full map                           332.5 ms   1.97x
+10:30:11     2048 plain SVD 256                      281.4 ms   2.33x
+10:30:11     2048 data SVD 256                       280.1 ms   2.34x
+10:30:11     2048 query SVD 256                      280.2 ms   2.34x
+10:30:11     2048 query SVD 512                      297.5 ms   2.20x
+10:30:11     2048 21/28 layers                       321.8 ms   2.04x
+10:30:11     2048 21/28 + query SVD 512              276.9 ms   2.37x
+10:30:11     2048 21/28 + query SVD K512/V256        266.0 ms   2.46x
+10:30:11     2048 (source prefill only)              106.4 ms   6.16x
+10:30:43     4096 native 14B                        1297.8 ms   1.00x
+10:30:43     4096 full map                           547.0 ms   2.37x
+10:30:43     4096 plain SVD 256                      456.7 ms   2.84x
+10:30:43     4096 data SVD 256                       447.8 ms   2.90x
+10:30:43     4096 query SVD 256                      447.7 ms   2.90x
+10:30:43     4096 query SVD 512                      491.5 ms   2.64x
+10:30:43     4096 21/28 layers                       528.5 ms   2.46x
+10:30:43     4096 21/28 + query SVD 512              454.3 ms   2.86x
+10:30:43     4096 21/28 + query SVD K512/V256        425.7 ms   3.05x
+10:30:43     4096 (source prefill only)              217.6 ms   5.96x
+10:31:42     8192 native 14B                        2665.9 ms   1.00x
+10:31:42     8192 full map                           992.7 ms   2.69x
+10:31:42     8192 plain SVD 256                      808.9 ms   3.30x
+10:31:42     8192 data SVD 256                       801.3 ms   3.33x
+10:31:42     8192 query SVD 256                      801.7 ms   3.33x
+10:31:42     8192 query SVD 512                      885.8 ms   3.01x
+10:31:42     8192 21/28 layers                       950.5 ms   2.80x
+10:31:42     8192 21/28 + query SVD 512              794.3 ms   3.36x
+10:31:42     8192 21/28 + query SVD K512/V256        742.0 ms   3.59x
+10:31:42     8192 (source prefill only)              457.7 ms   5.82x
+10:31:50   16384 tokens: out of GPU memory, skipped
+10:31:56   32768 tokens: out of GPU memory, skipped
+10:31:56 PART 2: KL on held-out web text
+10:33:36   native 14B                     KL 0.000 +- 0.000
+10:33:36   small 1.7B alone               KL 0.615 +- 0.047
+10:33:36   full map                       KL 0.227 +- 0.037
+10:33:36   plain SVD 256                  KL 0.324 +- 0.037
+10:33:36   data SVD 256                   KL 0.300 +- 0.041
+10:33:36   query SVD 256                  KL 0.296 +- 0.041
+10:33:36   query SVD 512                  KL 0.243 +- 0.038
+10:33:36   21/28 layers                   KL 0.204 +- 0.036
+10:33:36   21/28 + query SVD 512          KL 0.220 +- 0.036
+10:33:36   21/28 + query SVD K512/V256    KL 0.267 +- 0.039
+10:33:36 PART 3: accuracy
+10:33:36 scored ARC-Challenge 0/500
+10:34:23 scored ARC-Challenge 50/500
+10:35:09 scored ARC-Challenge 100/500
+10:35:56 scored ARC-Challenge 150/500
+10:36:43 scored ARC-Challenge 200/500
+10:37:30 scored ARC-Challenge 250/500
+10:38:17 scored ARC-Challenge 300/500
+10:39:03 scored ARC-Challenge 350/500
+10:39:50 scored ARC-Challenge 400/500
+10:40:36 scored ARC-Challenge 450/500
+10:41:23   ARC-Challenge native 14B                     acc  92.2  vs 14B  +0.0 +- 0.0  vs 1.7B +19.6 +- 3.9
+10:41:23   ARC-Challenge small 1.7B alone               acc  72.6  vs 14B -19.6 +- 3.9  vs 1.7B  +0.0 +- 0.0
+10:41:23   ARC-Challenge full map                       acc  67.4  vs 14B -24.8 +- 4.2  vs 1.7B  -5.2 +- 3.7
+10:41:23   ARC-Challenge plain SVD 256                  acc  42.0  vs 14B -50.2 +- 4.7  vs 1.7B -30.6 +- 5.3
+10:41:23   ARC-Challenge data SVD 256                   acc  50.8  vs 14B -41.4 +- 4.6  vs 1.7B -21.8 +- 4.9
+10:41:23   ARC-Challenge query SVD 256                  acc  51.8  vs 14B -40.4 +- 4.7  vs 1.7B -20.8 +- 4.8
+10:41:23   ARC-Challenge query SVD 512                  acc  63.8  vs 14B -28.4 +- 4.4  vs 1.7B  -8.8 +- 4.0
+10:41:23   ARC-Challenge 21/28 layers                   acc  63.8  vs 14B -28.4 +- 4.4  vs 1.7B  -8.8 +- 4.0
+10:41:23   ARC-Challenge 21/28 + query SVD 512          acc  58.8  vs 14B -33.4 +- 4.4  vs 1.7B -13.8 +- 4.4
+10:41:23   ARC-Challenge 21/28 + query SVD K512/V256    acc  49.2  vs 14B -43.0 +- 4.7  vs 1.7B -23.4 +- 5.0
+10:41:23 scored RACE-high 0/500
+10:42:16 scored RACE-high 50/500
+10:43:11 scored RACE-high 100/500
+10:44:03 scored RACE-high 150/500
+10:44:56 scored RACE-high 200/500
+10:45:49 scored RACE-high 250/500
+10:46:43 scored RACE-high 300/500
+10:47:38 scored RACE-high 350/500
+10:48:32 scored RACE-high 400/500
+10:49:27 scored RACE-high 450/500
+10:50:20   RACE-high native 14B                     acc  88.8  vs 14B  +0.0 +- 0.0  vs 1.7B +16.2 +- 3.8
+10:50:20   RACE-high small 1.7B alone               acc  72.6  vs 14B -16.2 +- 3.8  vs 1.7B  +0.0 +- 0.0
+10:50:20   RACE-high full map                       acc  61.4  vs 14B -27.4 +- 4.3  vs 1.7B -11.2 +- 3.6
+10:50:20   RACE-high plain SVD 256                  acc  37.6  vs 14B -51.2 +- 4.7  vs 1.7B -35.0 +- 4.9
+10:50:20   RACE-high data SVD 256                   acc  34.6  vs 14B -54.2 +- 4.7  vs 1.7B -38.0 +- 5.1
+10:50:20   RACE-high query SVD 256                  acc  38.6  vs 14B -50.2 +- 4.7  vs 1.7B -34.0 +- 5.0
+10:50:20   RACE-high query SVD 512                  acc  57.0  vs 14B -31.8 +- 4.4  vs 1.7B -15.6 +- 4.0
+10:50:20   RACE-high 21/28 layers                   acc  54.0  vs 14B -34.8 +- 4.5  vs 1.7B -18.6 +- 4.3
+10:50:20   RACE-high 21/28 + query SVD 512          acc  49.2  vs 14B -39.6 +- 4.6  vs 1.7B -23.4 +- 4.6
+10:50:20   RACE-high 21/28 + query SVD K512/V256    acc  36.0  vs 14B -52.8 +- 4.7  vs 1.7B -36.6 +- 5.1
+10:50:20 scored HellaSwag 0/500
+10:52:37 scored HellaSwag 50/500
+10:54:54 scored HellaSwag 100/500
+10:57:12 scored HellaSwag 150/500
+10:59:28 scored HellaSwag 200/500
+11:01:46 scored HellaSwag 250/500
+11:04:03 scored HellaSwag 300/500
+11:06:20 scored HellaSwag 350/500
+11:08:38 scored HellaSwag 400/500
+11:10:55 scored HellaSwag 450/500
+11:13:11   HellaSwag native 14B                     acc  63.2  vs 14B  +0.0 +- 0.0  vs 1.7B +18.0 +- 4.0
+11:13:11   HellaSwag small 1.7B alone               acc  45.2  vs 14B -18.0 +- 4.0  vs 1.7B  +0.0 +- 0.0
+11:13:11   HellaSwag full map                       acc  54.4  vs 14B  -8.8 +- 3.4  vs 1.7B  +9.2 +- 3.6
+11:13:11   HellaSwag plain SVD 256                  acc  48.2  vs 14B -15.0 +- 4.0  vs 1.7B  +3.0 +- 3.9
+11:13:11   HellaSwag data SVD 256                   acc  49.0  vs 14B -14.2 +- 3.8  vs 1.7B  +3.8 +- 3.8
+11:13:11   HellaSwag query SVD 256                  acc  48.8  vs 14B -14.4 +- 3.8  vs 1.7B  +3.6 +- 3.8
+11:13:11   HellaSwag query SVD 512                  acc  53.2  vs 14B -10.0 +- 3.4  vs 1.7B  +8.0 +- 3.7
+11:13:11   HellaSwag 21/28 layers                   acc  53.8  vs 14B  -9.4 +- 3.3  vs 1.7B  +8.6 +- 3.6
+11:13:11   HellaSwag 21/28 + query SVD 512          acc  53.8  vs 14B  -9.4 +- 3.3  vs 1.7B  +8.6 +- 3.7
+11:13:11   HellaSwag 21/28 + query SVD K512/V256    acc  48.8  vs 14B -14.4 +- 3.8  vs 1.7B  +3.6 +- 3.7
+11:13:11 PART 4: planted-fact recall vs context
+11:25:42   recall@1024 native 14B                     codes 1.00 words 1.00
+11:25:42   recall@1024 small 1.7B alone               codes 1.00 words 1.00
+11:25:42   recall@1024 full map                       codes 0.04 words 0.84
+11:25:42   recall@1024 plain SVD 256                  codes 0.00 words 0.00
+11:25:42   recall@1024 data SVD 256                   codes 0.02 words 0.74
+11:25:42   recall@1024 query SVD 256                  codes 0.02 words 0.76
+11:25:42   recall@1024 query SVD 512                  codes 0.04 words 0.84
+11:25:42   recall@1024 21/28 layers                   codes 0.12 words 0.90
+11:25:42   recall@1024 21/28 + query SVD 512          codes 0.10 words 0.90
+11:25:42   recall@1024 21/28 + query SVD K512/V256    codes 0.08 words 0.90

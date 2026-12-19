@@ -1,0 +1,23 @@
+self-destroy armed (2h40m)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+11:31:15 docs 3011
+11:31:16 calib 0/500 72.1GB peak
+11:32:15 calib 50/500 72.1GB peak
+11:33:15 calib 100/500 72.1GB peak
+11:34:15 calib 150/500 72.1GB peak
+11:35:15 calib 200/500 72.1GB peak
+11:36:14 calib 250/500 72.1GB peak
+11:37:14 calib 300/500 72.1GB peak
+11:38:14 calib 350/500 72.1GB peak
+11:39:14 calib 400/500 72.1GB peak
+11:40:14 calib 450/500 72.1GB peak
+11:42:00 STEP 1: web validation KL by source layers {4: 0.2038, 8: 0.1596, 12: 0.1428} -> K = 12
+11:42:00 STEP 2: KL training
+11:42:10 train step 0 val KL 0.1428
+11:42:49 train step 5 loss 0.2719 val KL 0.1207 (39s)
+11:43:54 train step 20 loss 0.0924 val KL 0.1147 (104s)
+11:45:20 train step 40 loss 0.1443 val KL 0.1363 (190s)
+11:46:43 train step 60 loss 0.1425 val KL 0.1494 (273s)
+11:48:03 train step 80 loss 0.2530 val KL 0.1690 (353s)
+11:49:26 train step 100 loss 0.1416 val KL 0.1646 (436s)

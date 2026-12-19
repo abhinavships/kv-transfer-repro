@@ -1,0 +1,39 @@
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 1970.08it/s]
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 2006.31it/s]
+late calib 0 7.2GB
+late calib 50 7.2GB
+late calib 100 7.2GB
+late calib 150 7.2GB
+late calib 200 7.2GB
+late calib 250 7.2GB
+docs available 444
+maps ready
+arm                            KL   +-95  codes  words  (docs=40, recall n=40 each)
+full source, full map       0.159  0.034   0.82   0.85
+full source, data r=128     0.283  0.051   0.30   0.25
+full source, query r=128    0.273  0.050   0.57   0.42
+full source, data r=256     0.205  0.040   0.78   0.72
+full source, query r=256    0.201  0.040   0.80   0.75
+exit 21/28, full map        0.146  0.032   0.82   0.93
+exit 18/28, full map        0.163  0.034   0.45   0.90
+exit 14/28, full map        0.173  0.038   0.42   0.78
+exit 7/28, full map         0.233  0.048   0.03   0.12
+exit 18/28, query r=256     0.204  0.041   0.42   0.75
+exit 14/28, query r=256     0.213  0.043   0.40   0.68
+
+TTFT s (median of 4, interleaved)
+  1024 native                       0.575  1.00x
+  1024 full source, full map        0.449  1.28x
+  1024 full source, query r=256     0.344  1.67x
+  1024 exit 18/28, query r=256      0.262  2.19x
+  1024 exit 14/28, query r=256      0.227  2.53x
+  4096 native                       2.275  1.00x
+  4096 full source, full map        1.797  1.27x
+  4096 full source, query r=256     1.547  1.47x
+  4096 exit 18/28, query r=256      1.093  2.08x
+  4096 exit 14/28, query r=256      0.876  2.60x
+  8192 native                       5.219  1.00x
+  8192 full source, full map        4.217  1.24x
+  8192 full source, query r=256     3.675  1.42x
+  8192 exit 18/28, query r=256      2.537  2.06x
+  8192 exit 14/28, query r=256      2.131  2.45x

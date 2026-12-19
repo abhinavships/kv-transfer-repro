@@ -1,0 +1,181 @@
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2171.13it/s]
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 1895.21it/s]
+docs available 444
+STAGE A: confirm on untouched docs
+scored 0/104 docs
+scored 1/104 docs
+scored 2/104 docs
+scored 3/104 docs
+scored 4/104 docs
+scored 5/104 docs
+scored 6/104 docs
+scored 7/104 docs
+scored 8/104 docs
+scored 9/104 docs
+scored 10/104 docs
+scored 11/104 docs
+scored 12/104 docs
+scored 13/104 docs
+scored 14/104 docs
+scored 15/104 docs
+scored 16/104 docs
+scored 17/104 docs
+scored 18/104 docs
+scored 19/104 docs
+scored 20/104 docs
+scored 21/104 docs
+scored 22/104 docs
+scored 23/104 docs
+scored 24/104 docs
+scored 25/104 docs
+scored 26/104 docs
+scored 27/104 docs
+scored 28/104 docs
+scored 29/104 docs
+scored 30/104 docs
+scored 31/104 docs
+scored 32/104 docs
+scored 33/104 docs
+scored 34/104 docs
+scored 35/104 docs
+scored 36/104 docs
+scored 37/104 docs
+scored 38/104 docs
+scored 39/104 docs
+scored 40/104 docs
+scored 41/104 docs
+scored 42/104 docs
+scored 43/104 docs
+scored 44/104 docs
+scored 45/104 docs
+scored 46/104 docs
+scored 47/104 docs
+scored 48/104 docs
+scored 49/104 docs
+scored 50/104 docs
+scored 51/104 docs
+scored 52/104 docs
+scored 53/104 docs
+scored 54/104 docs
+scored 55/104 docs
+scored 56/104 docs
+scored 57/104 docs
+scored 58/104 docs
+scored 59/104 docs
+scored 60/104 docs
+scored 61/104 docs
+scored 62/104 docs
+scored 63/104 docs
+scored 64/104 docs
+scored 65/104 docs
+scored 66/104 docs
+scored 67/104 docs
+scored 68/104 docs
+scored 69/104 docs
+scored 70/104 docs
+scored 71/104 docs
+scored 72/104 docs
+scored 73/104 docs
+scored 74/104 docs
+scored 75/104 docs
+scored 76/104 docs
+scored 77/104 docs
+scored 78/104 docs
+scored 79/104 docs
+scored 80/104 docs
+scored 81/104 docs
+scored 82/104 docs
+scored 83/104 docs
+scored 84/104 docs
+scored 85/104 docs
+scored 86/104 docs
+scored 87/104 docs
+scored 88/104 docs
+scored 89/104 docs
+scored 90/104 docs
+scored 91/104 docs
+scored 92/104 docs
+scored 93/104 docs
+scored 94/104 docs
+scored 95/104 docs
+scored 96/104 docs
+scored 97/104 docs
+scored 98/104 docs
+scored 99/104 docs
+scored 100/104 docs
+scored 101/104 docs
+scored 102/104 docs
+scored 103/104 docs
+arm                            KL   +-95  codes  words  (docs=104, recall n=104 each)
+full source, full map       0.127  0.013   0.81   0.83
+exit 21/28, full map        0.117  0.012   0.84   0.90
+exit 21/28, query r=512     0.124  0.013   0.83   0.88
+exit 21/28, query r=256     0.155  0.015   0.79   0.83
+
+TTFT s (median of 4, interleaved)
+  1024 native                       0.617  1.00x
+  1024 full source, full map        0.491  1.26x
+  1024 exit 21/28, full map         0.412  1.50x
+  1024 exit 21/28, query r=512      0.365  1.69x
+  1024 exit 21/28, query r=256      0.331  1.87x
+  4096 native                       3.007  1.00x
+  4096 full source, full map        2.084  1.44x
+  4096 exit 21/28, full map         1.691  1.78x
+  4096 exit 21/28, query r=512      2.178  1.38x
+  4096 exit 21/28, query r=256      1.239  2.43x
+  8192 native                       6.430  1.00x
+  8192 full source, full map        5.508  1.17x
+  8192 exit 21/28, full map         4.251  1.51x
+  8192 exit 21/28, query r=512      3.586  1.79x
+  8192 exit 21/28, query r=256      3.278  1.96x
+STAGE B: richer features for early exits (dev docs)
+late calib 0 8.4GB
+late calib 50 8.4GB
+late calib 100 8.4GB
+late calib 150 8.4GB
+late calib 200 8.4GB
+late calib 250 8.4GB
+scored 0/40 docs
+scored 1/40 docs
+scored 2/40 docs
+scored 3/40 docs
+scored 4/40 docs
+scored 5/40 docs
+scored 6/40 docs
+scored 7/40 docs
+scored 8/40 docs
+scored 9/40 docs
+scored 10/40 docs
+scored 11/40 docs
+scored 12/40 docs
+scored 13/40 docs
+scored 14/40 docs
+scored 15/40 docs
+scored 16/40 docs
+scored 17/40 docs
+scored 18/40 docs
+scored 19/40 docs
+scored 20/40 docs
+scored 21/40 docs
+scored 22/40 docs
+scored 23/40 docs
+scored 24/40 docs
+scored 25/40 docs
+scored 26/40 docs
+scored 27/40 docs
+scored 28/40 docs
+scored 29/40 docs
+scored 30/40 docs
+scored 31/40 docs
+scored 32/40 docs
+scored 33/40 docs
+scored 34/40 docs
+scored 35/40 docs
+scored 36/40 docs
+scored 37/40 docs
+scored 38/40 docs
+scored 39/40 docs
+arm                            KL   +-95  codes  words  (docs=40, recall n=40 each)
+exit 14/28, 8 feats         0.160  0.036   0.72   0.75
+exit 16/28, 8 feats         0.152  0.033   0.75   0.90
+ALL DONE

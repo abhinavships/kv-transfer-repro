@@ -1,0 +1,10 @@
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2433.90it/s]
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 2010.80it/s]
+arm                            word  digits   answer found, n=100 each
+native 1.7B                    1.00    1.00
+source 0.6B alone              1.00    1.00
+tail 128 only                  0.00    0.00
+mapped                         0.87    0.82
+mapped + native tail 128       0.81    0.84
+mapped K, native V             0.92    0.96
+native K, mapped V             1.00    1.00

@@ -1,0 +1,148 @@
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2642.44it/s]
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 1789.97it/s]
+docs available 444
+PART 1: TTFT
+
+TTFT s (median of 3, interleaved)
+  1024 native                       0.603  1.00x
+  1024 transfer, full               0.411  1.47x
+  1024 transfer, 21/28 layers       0.331  1.82x
+  1024 transfer, 21/28 + SVD 512    0.280  2.15x
+  1024 transfer, 21/28 + SVD K512/V256   0.266  2.27x
+  2048 native                       1.280  1.00x
+  2048 transfer, full               0.622  2.06x
+  2048 transfer, 21/28 layers       0.535  2.39x
+  2048 transfer, 21/28 + SVD 512    0.549  2.33x
+  2048 transfer, 21/28 + SVD K512/V256   0.574  2.23x
+  4096 native                       2.172  1.00x
+  4096 transfer, full               1.650  1.32x
+  4096 transfer, 21/28 layers       1.508  1.44x
+  4096 transfer, 21/28 + SVD 512    1.329  1.63x
+  4096 transfer, 21/28 + SVD K512/V256   1.215  1.79x
+  8192 native                       5.265  1.00x
+  8192 transfer, full               4.355  1.21x
+  8192 transfer, 21/28 layers       3.752  1.40x
+  8192 transfer, 21/28 + SVD 512    3.050  1.73x
+  8192 transfer, 21/28 + SVD K512/V256   3.095  1.70x
+ 16384 native                      14.296  1.00x
+ 16384 transfer, full              13.536  1.06x
+ 16384 transfer, 21/28 layers      10.361  1.38x
+ 16384 transfer, 21/28 + SVD 512    9.419  1.52x
+ 16384 transfer, 21/28 + SVD K512/V256   9.465  1.51x
+
+PART 2: accuracy (question/context transferred; last token and answer read natively)
+scored ARC-Challenge 0/300
+scored ARC-Challenge 25/300
+scored ARC-Challenge 50/300
+scored ARC-Challenge 75/300
+scored ARC-Challenge 100/300
+scored ARC-Challenge 125/300
+scored ARC-Challenge 150/300
+scored ARC-Challenge 175/300
+scored ARC-Challenge 200/300
+scored ARC-Challenge 225/300
+scored ARC-Challenge 250/300
+scored ARC-Challenge 275/300
+
+ARC-Challenge (n=300)
+  native 1.7B                        acc  70.3%  retention 100.0%  diff vs native  +0.0 +- 0.0 pp
+  small 0.6B alone                   acc  49.7%  retention  70.6%  diff vs native -20.7 +- 6.2 pp
+  transfer, full                     acc  55.3%  retention  78.7%  diff vs native -15.0 +- 6.4 pp
+  transfer, 21/28 layers             acc  55.0%  retention  78.2%  diff vs native -15.3 +- 6.2 pp
+  transfer, 21/28 + SVD 512          acc  54.3%  retention  77.3%  diff vs native -16.0 +- 6.3 pp
+  transfer, 21/28 + SVD K512/V256    acc  53.3%  retention  75.8%  diff vs native -17.0 +- 6.5 pp
+scored RACE-high 0/300
+scored RACE-high 25/300
+scored RACE-high 50/300
+scored RACE-high 75/300
+scored RACE-high 100/300
+scored RACE-high 125/300
+scored RACE-high 150/300
+scored RACE-high 175/300
+scored RACE-high 200/300
+scored RACE-high 225/300
+scored RACE-high 250/300
+scored RACE-high 275/300
+
+RACE-high (n=300)
+  native 1.7B                        acc  76.0%  retention 100.0%  diff vs native  +0.0 +- 0.0 pp
+  small 0.6B alone                   acc  57.7%  retention  75.9%  diff vs native -18.3 +- 6.4 pp
+  transfer, full                     acc  61.7%  retention  81.1%  diff vs native -14.3 +- 5.5 pp
+  transfer, 21/28 layers             acc  64.3%  retention  84.6%  diff vs native -11.7 +- 5.4 pp
+  transfer, 21/28 + SVD 512          acc  64.0%  retention  84.2%  diff vs native -12.0 +- 5.7 pp
+  transfer, 21/28 + SVD K512/V256    acc  63.3%  retention  83.3%  diff vs native -12.7 +- 5.4 pp
+scored HellaSwag 0/300
+scored HellaSwag 25/300
+scored HellaSwag 50/300
+scored HellaSwag 75/300
+scored HellaSwag 100/300
+scored HellaSwag 125/300
+scored HellaSwag 150/300
+scored HellaSwag 175/300
+scored HellaSwag 200/300
+scored HellaSwag 225/300
+scored HellaSwag 250/300
+scored HellaSwag 275/300
+
+HellaSwag (n=300)
+  native 1.7B                        acc  43.7%  retention 100.0%  diff vs native  +0.0 +- 0.0 pp
+  small 0.6B alone                   acc  41.3%  retention  94.7%  diff vs native  -2.3 +- 4.7 pp
+  transfer, full                     acc  38.0%  retention  87.0%  diff vs native  -5.7 +- 4.0 pp
+  transfer, 21/28 layers             acc  41.0%  retention  93.9%  diff vs native  -2.7 +- 3.8 pp
+  transfer, 21/28 + SVD 512          acc  40.3%  retention  92.4%  diff vs native  -3.3 +- 3.8 pp
+  transfer, 21/28 + SVD K512/V256    acc  39.3%  retention  90.1%  diff vs native  -4.3 +- 4.0 pp
+
+PART 3: planted-fact recall vs context length
+scored recall@1024 0/25
+scored recall@1024 5/25
+scored recall@1024 10/25
+scored recall@1024 15/25
+scored recall@1024 20/25
+
+recall @ 1024 tokens (n=25 each)
+  native 1.7B                        codes 1.00  words 1.00
+  small 0.6B alone                   codes 1.00  words 1.00
+  transfer, full                     codes 0.84  words 0.84
+  transfer, 21/28 layers             codes 0.80  words 0.92
+  transfer, 21/28 + SVD 512          codes 0.80  words 0.88
+  transfer, 21/28 + SVD K512/V256    codes 0.80  words 0.84
+scored recall@2048 0/25
+scored recall@2048 5/25
+scored recall@2048 10/25
+scored recall@2048 15/25
+scored recall@2048 20/25
+
+recall @ 2048 tokens (n=25 each)
+  native 1.7B                        codes 1.00  words 1.00
+  small 0.6B alone                   codes 1.00  words 1.00
+  transfer, full                     codes 0.52  words 0.60
+  transfer, 21/28 layers             codes 0.72  words 0.72
+  transfer, 21/28 + SVD 512          codes 0.68  words 0.72
+  transfer, 21/28 + SVD K512/V256    codes 0.60  words 0.72
+scored recall@4096 0/25
+scored recall@4096 5/25
+scored recall@4096 10/25
+scored recall@4096 15/25
+scored recall@4096 20/25
+
+recall @ 4096 tokens (n=25 each)
+  native 1.7B                        codes 1.00  words 1.00
+  small 0.6B alone                   codes 1.00  words 1.00
+  transfer, full                     codes 0.44  words 0.32
+  transfer, 21/28 layers             codes 0.48  words 0.40
+  transfer, 21/28 + SVD 512          codes 0.44  words 0.32
+  transfer, 21/28 + SVD K512/V256    codes 0.48  words 0.32
+scored recall@8192 0/25
+scored recall@8192 5/25
+scored recall@8192 10/25
+scored recall@8192 15/25
+scored recall@8192 20/25
+
+recall @ 8192 tokens (n=25 each)
+  native 1.7B                        codes 1.00  words 1.00
+  small 0.6B alone                   codes 1.00  words 1.00
+  transfer, full                     codes 0.16  words 0.16
+  transfer, 21/28 layers             codes 0.24  words 0.20
+  transfer, 21/28 + SVD 512          codes 0.16  words 0.16
+  transfer, 21/28 + SVD K512/V256    codes 0.04  words 0.12
+ALL DONE

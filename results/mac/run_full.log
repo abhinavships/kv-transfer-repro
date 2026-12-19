@@ -1,0 +1,38 @@
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 2100.15it/s]
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 2465.79it/s]
+round-trip KL 0.0
+calib 0 10.3GB
+calib 50 10.4GB
+calib 100 10.4GB
+calib 150 10.4GB
+calib 200 10.4GB
+calib 250 10.4GB
+fit 812s
+
+arm                               KL   +-95     NLL   top1   (n=60 docs)
+native 1.7B                    0.000  0.000   2.781  1.000
+source 0.6B alone              0.485  0.022   3.021  0.703
+no context                     0.464  0.046   3.085  0.757
+mapped k=1                     0.437  0.136   3.165  0.758
+mapped k=2                     0.170  0.029   2.907  0.849
+mapped k=4                     0.146  0.026   2.889  0.858
+mapped K, native V             0.093  0.021   2.847  0.895
+native K, mapped V             0.068  0.010   2.836  0.898
+mapped + native tail 16        0.129  0.024   2.874  0.868
+tail 16 only                   0.327  0.043   2.975  0.784
+mapped + native tail 64        0.108  0.023   2.855  0.880
+tail 64 only                   0.234  0.037   2.891  0.813
+mapped + native tail 128       0.090  0.020   2.842  0.891
+tail 128 only                  0.182  0.031   2.857  0.833
+NLL(mapped k=4) - NLL(source 0.6B alone) = -0.1317 +- 0.0394
+NLL(mapped + native tail 16) - NLL(source 0.6B alone) = -0.1469 +- 0.0364
+NLL(mapped + native tail 16) - NLL(tail 16 only) = -0.1005 +- 0.0261
+NLL(mapped + native tail 64) - NLL(source 0.6B alone) = -0.1662 +- 0.0347
+NLL(mapped + native tail 64) - NLL(tail 64 only) = -0.0359 +- 0.0217
+NLL(mapped + native tail 128) - NLL(source 0.6B alone) = -0.1792 +- 0.0329
+NLL(mapped + native tail 128) - NLL(tail 128 only) = -0.0151 +- 0.0195
+
+   ctx  native s   src s transfer s speedup
+  1024     0.616   0.190      0.417   1.48x
+  4096     2.355   1.008      1.756   1.34x
+  8192     5.252   2.683      4.260   1.23x

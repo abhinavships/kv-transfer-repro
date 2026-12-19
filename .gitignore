@@ -1,0 +1,14 @@
+.venv/
+data/
+__pycache__/
+*.safetensors
+*.pt
+*.tmp
+*_tiny.json
+# downloaded datasets
+gpu/docs*.json
+gpu/bench.json
+# rental details
+instance_id
+offers
+ssh.sh
