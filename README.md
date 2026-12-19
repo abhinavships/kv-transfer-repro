@@ -33,8 +33,22 @@ a Mac) and applied in bf16. Time to first token on an A100 80GB PCIe at 300W, me
 | 32768 | 7048.4 ms | 1885.7 ms (3.74x) | 1812.3 ms (3.89x) | 1.27x |
 
 The last column is from the separate stage 2 run; part of the gain is bf16 rather than the lower rank. Validation KL is 0.081 at
-rank 512 and 0.109 at rank 256, against 0.073 uncompressed. **Accuracy of the compressed map is not measured yet.** Targets set
-before the run: at least 2x at 8K, 80% on RACE with the passage transferred, and 80% of codes at 8K.
+rank 512 and 0.109 at rank 256, against 0.073 uncompressed. Targets set before the
+run: at least 2x at 8K, 80% on RACE with the passage transferred, and 80% of codes at 8K (recall still running).
+
+Accuracy with the passage transferred and the question read natively by the 14B. QuALITY (long articles) was not used for any
+choice. +- is a 95% interval, clustered by passage:
+
+| | RACE-high (n=500) | QuALITY (n=345, 115 articles) | QuALITY vs 1.7B alone |
+|---|---:|---:|---:|
+| native 14B | 89.0 | 80.0 | +22.0 +- 6.0 |
+| rank 512 + KL retraining | 85.2 | 69.9 | +11.9 +- 6.2 |
+| rank 512 | 84.0 | 69.6 | +11.6 +- 6.1 |
+| rank 256 | 83.0 | 66.4 | +8.4 +- 6.4 |
+| 1.7B alone | 72.8 | 58.0 | |
+| 14B with no passage (control) | 67.0 | 47.2 | -10.7 +- 7.2 |
+
+On long articles the transfer is still about 10 points below the native 14B. Retraining the factors gave no clear gain.
 
 `gpu/s4/probe.log` has higher ratios (about 4x at 8K) from a card capped at 175W with random weights. Do not quote those.
 

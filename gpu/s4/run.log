@@ -35,3 +35,36 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
 14:56:16 train step 180 loss 0.0771 val KL 0.0794 lr x1.00 (1050s)
 14:58:12 train step 200 loss 0.1000 val KL 0.0790 lr x1.00 (1166s)
 15:00:09 train step 220 loss 0.0529 val KL 0.0789 lr x1.00 (1283s)
+15:01:02 train step 228 loss 0.0821 val KL 0.0791 lr x1.00 (1335s)
+15:01:04 scored RACE 0/500
+15:01:25 scored RACE 60/500
+15:01:48 scored RACE 120/500
+15:02:09 scored RACE 180/500
+15:02:29 scored RACE 240/500
+15:02:52 scored RACE 300/500
+15:03:13 scored RACE 360/500
+15:03:34 scored RACE 420/500
+15:03:55 scored RACE 480/500
+15:04:03   RACE native 14B             acc  89.0  vs 1.7B +16.2 +- 3.9  vs 14B  +0.0 +- 0.0  vs no passage +22.0 +- 4.7  (n=500, passages=150)
+15:04:03   RACE small 1.7B alone       acc  72.8  vs 1.7B  +0.0 +- 0.0  vs 14B -16.2 +- 3.9  vs no passage  +5.8 +- 5.0  (n=500, passages=150)
+15:04:03   RACE 14B, no passage        acc  67.0  vs 1.7B  -5.8 +- 5.0  vs 14B -22.0 +- 4.7  vs no passage  +0.0 +- 0.0  (n=500, passages=150)
+15:04:03   RACE SVD 512                acc  84.0  vs 1.7B +11.2 +- 3.9  vs 14B  -5.0 +- 2.6  vs no passage +17.0 +- 4.6  (n=500, passages=150)
+15:04:03   RACE SVD 256                acc  83.0  vs 1.7B +10.2 +- 3.9  vs 14B  -6.0 +- 2.8  vs no passage +16.0 +- 4.6  (n=500, passages=150)
+15:04:03   RACE SVD 512 + retrain      acc  85.2  vs 1.7B +12.4 +- 3.8  vs 14B  -3.8 +- 2.4  vs no passage +18.2 +- 4.5  (n=500, passages=150)
+15:04:03 scored QuALITY 0/345
+15:04:57 scored QuALITY 60/345
+15:05:48 scored QuALITY 120/345
+15:06:46 scored QuALITY 180/345
+15:07:29 scored QuALITY 240/345
+15:08:25 scored QuALITY 300/345
+15:08:57   QuALITY native 14B             acc  80.0  vs 1.7B +22.0 +- 6.0  vs 14B  +0.0 +- 0.0  vs no passage +32.8 +- 6.4  (n=345, passages=115)
+15:08:57   QuALITY small 1.7B alone       acc  58.0  vs 1.7B  +0.0 +- 0.0  vs 14B -22.0 +- 6.0  vs no passage +10.7 +- 7.2  (n=345, passages=115)
+15:08:57   QuALITY 14B, no passage        acc  47.2  vs 1.7B -10.7 +- 7.2  vs 14B -32.8 +- 6.4  vs no passage  +0.0 +- 0.0  (n=345, passages=115)
+15:08:57   QuALITY SVD 512                acc  69.6  vs 1.7B +11.6 +- 6.1  vs 14B -10.4 +- 4.1  vs no passage +22.3 +- 6.5  (n=345, passages=115)
+15:08:57   QuALITY SVD 256                acc  66.4  vs 1.7B  +8.4 +- 6.4  vs 14B -13.6 +- 4.4  vs no passage +19.1 +- 6.1  (n=345, passages=115)
+15:08:57   QuALITY SVD 512 + retrain      acc  69.9  vs 1.7B +11.9 +- 6.2  vs 14B -10.1 +- 4.3  vs no passage +22.6 +- 6.5  (n=345, passages=115)
+15:08:57 PART 4: recall
+15:12:45   recall@8192 native 14B             codes 1.00
+15:12:45   recall@8192 SVD 512                codes 1.00
+15:12:45   recall@8192 SVD 256                codes 0.98
+15:12:45   recall@8192 SVD 512 + retrain      codes 0.98
