@@ -68,3 +68,34 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
 15:12:45   recall@8192 SVD 512                codes 1.00
 15:12:45   recall@8192 SVD 256                codes 0.98
 15:12:45   recall@8192 SVD 512 + retrain      codes 0.98
+15:18:06   recall@16384 native 14B             codes 1.00
+15:18:06   recall@16384 SVD 512                codes 0.94
+15:18:06   recall@16384 SVD 256                codes 0.88
+15:18:06   recall@16384 SVD 512 + retrain      codes 0.92
+15:18:06 PART 5: TTFT, final map
+15:18:10   TTFT   1024 native 14B                 207.8 ms  1.00x
+15:18:10   TTFT   1024 SVD 512 + retrain          137.8 ms  1.51x
+15:18:10   TTFT   1024 SVD 256                    137.2 ms  1.51x
+15:18:10   TTFT   1024 (1.7B prefill only)         30.9 ms  6.72x
+15:18:16   TTFT   2048 native 14B                 355.3 ms  1.00x
+15:18:16   TTFT   2048 SVD 512 + retrain          171.6 ms  2.07x
+15:18:16   TTFT   2048 SVD 256                    165.8 ms  2.14x
+15:18:16   TTFT   2048 (1.7B prefill only)         54.7 ms  6.49x
+15:18:26   TTFT   4096 native 14B                 675.1 ms  1.00x
+15:18:26   TTFT   4096 SVD 512 + retrain          254.3 ms  2.65x
+15:18:26   TTFT   4096 SVD 256                    244.3 ms  2.76x
+15:18:26   TTFT   4096 (1.7B prefill only)        112.2 ms  6.02x
+15:18:45   TTFT   8192 native 14B                1367.7 ms  1.00x
+15:18:45   TTFT   8192 SVD 512 + retrain          426.1 ms  3.21x
+15:18:45   TTFT   8192 SVD 256                    407.4 ms  3.36x
+15:18:45   TTFT   8192 (1.7B prefill only)        232.2 ms  5.89x
+15:19:27   TTFT  16384 native 14B                2983.7 ms  1.00x
+15:19:27   TTFT  16384 SVD 512 + retrain          857.6 ms  3.48x
+15:19:27   TTFT  16384 SVD 256                    819.3 ms  3.64x
+15:19:27   TTFT  16384 (1.7B prefill only)        536.2 ms  5.56x
+15:21:05   TTFT  32768 native 14B                7080.5 ms  1.00x
+15:21:05   TTFT  32768 SVD 512 + retrain         1916.1 ms  3.70x
+15:21:05   TTFT  32768 SVD 256                   1842.1 ms  3.84x
+15:21:05   TTFT  32768 (1.7B prefill only)       1391.6 ms  5.09x
+15:21:05 ALL DONE in 46 min
+EXIT CODE 0

@@ -1,0 +1,20 @@
+full, fp32         1024    255.5 ms
+full, fp32         8192   1293.5 ms
+full, fp32        32768   5391.8 ms
+full, bf16         1024    136.4 ms
+full, bf16         8192    449.9 ms
+full, bf16        32768   1993.0 ms
+rank 512, fp32     1024    213.7 ms
+rank 512, fp32     8192    919.7 ms
+rank 512, fp32    32768   3754.1 ms
+rank 512, bf16     1024    137.0 ms
+rank 512, bf16     8192    424.4 ms
+rank 512, bf16    32768   1886.5 ms
+rank 256, bf16     1024    135.9 ms
+rank 256, bf16     8192    406.0 ms
+rank 256, bf16    32768   1815.0 ms
+native 14B         1024    207.1 ms
+native 14B         8192   1365.2 ms
+native 14B        32768   7061.5 ms
+ABLATE DONE
+S6EXIT 0

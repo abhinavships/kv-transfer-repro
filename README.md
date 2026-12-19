@@ -7,10 +7,13 @@ It is based on [arXiv 2608.03893](https://arxiv.org/abs/2608.03893) ("Cross-Mode
 Linear Mapping for Prefill Reuse") and OneTriangle's public post on cache transfer. It is not affiliated with either, uses far
 smaller samples, and does not claim to match or beat their results. AI tools helped build the code and this write-up.
 
-**Short version (Qwen3-1.7B -> 14B):** a 12-layer ridge map plus rank-16 KL training gives useful quality when the 14B reads the
-question itself and only the passage is transferred: 84.8% on RACE vs 72.8% for the 1.7B alone and 88.8% for the native 14B. But
-that map is so large that it is barely faster than native prefill (1.02x at 8K tokens). The fast 4-layer ridge map (2.69x at 8K)
-scores *below the 1.7B alone* on ARC and RACE. Getting speed and quality together is the open problem here.
+**Short version (Qwen3-1.7B -> 14B):** the 1.7B reads the passage, a rank-512 map translates its cache, and the 14B reads only the
+question. Time to first token is 3.2x faster at 8K tokens and 3.7x at 32K. Accuracy is 84.0% on RACE (14B 89.0, 1.7B 72.8) and 69.6%
+on QuALITY's long articles (14B 80.0, 1.7B 58.0). Most of the speedup over the first version came from running the map in 16-bit, not
+from SVD. On QuALITY, giving the 14B 512 tokens picked by keyword matching scores 66.1%, which is within the margin of error of the
+transfer. If the question is transferred too, the result does not beat the 1.7B alone.
+
+`demo/index.html` is an illustrated explainer with recorded answers (built by `python demo/build.py`).
 
 ## Method
 
@@ -21,7 +24,7 @@ scores *below the 1.7B alone* on ARC and RACE. Getting speed and quality togethe
 - "21/28 layers" runs only the first 21 source layers. "SVD r" compresses the maps to rank r; "query SVD" weights that
   compression by what the target's attention reads. K512/V256 means rank 512 for keys and 256 for values.
 
-## Results: stage 4, compressed map (in progress)
+## Results: stage 4, compressed map
 
 The trained 12-layer map is factored to rank 512 with an SVD of its outputs on calibration text (`gpu/compress_local.py`, runs on
 a Mac) and applied in bf16. Time to first token on an A100 80GB PCIe at 300W, median of 7 timed runs (`gpu/s4/run.log`):
@@ -32,9 +35,9 @@ a Mac) and applied in bf16. Time to first token on an A100 80GB PCIe at 300W, me
 | 8192 | 1363.3 ms | 424.8 ms (3.21x) | 406.8 ms (3.35x) | 1.02x |
 | 32768 | 7048.4 ms | 1885.7 ms (3.74x) | 1812.3 ms (3.89x) | 1.27x |
 
-The last column is from the separate stage 2 run; part of the gain is bf16 rather than the lower rank. Validation KL is 0.081 at
+The last column is from the separate stage 2 run; see the breakdown below for where the gain comes from. Validation KL is 0.081 at
 rank 512 and 0.109 at rank 256, against 0.073 uncompressed. Targets set before the
-run: at least 2x at 8K, 80% on RACE with the passage transferred, and 80% of codes at 8K (recall still running).
+run: at least 2x at 8K, 80% on RACE with the passage transferred, and 80% of codes at 8K. All three were met.
 
 Accuracy with the passage transferred and the question read natively by the 14B. QuALITY (long articles) was not used for any
 choice. +- is a 95% interval, clustered by passage:
@@ -49,6 +52,38 @@ choice. +- is a 95% interval, clustered by passage:
 | 14B with no passage (control) | 67.0 | 47.2 | -10.7 +- 7.2 |
 
 On long articles the transfer is still about 10 points below the native 14B. Retraining the factors gave no clear gain.
+
+5-digit codes found (n=50): rank 512 gets 1.00 at 8K and 0.94 at 16K; rank 256 gets 0.98 and 0.88; native 14B 1.00 at both.
+
+**Where the speed came from** (`gpu/ablate.py`, `gpu/s4/run6.log`; 8192 tokens, same code path, full map timed with random weights):
+
+| | time | vs native 14B |
+|---|---:|---:|
+| native 14B | 1365 ms | 1.00x |
+| full map, 32-bit | 1294 ms | 1.06x |
+| rank 512, 32-bit | 920 ms | 1.48x |
+| full map, 16-bit | 450 ms | 3.03x |
+| rank 512, 16-bit | 424 ms | 3.22x |
+
+In 16-bit, SVD adds about 6% speed and cuts the map from 1.01B to 0.55B numbers.
+
+## Results: stage 5, what would close the gap on long articles
+
+QuALITY, n=345, same questions as above (`gpu/stage5.py`, `gpu/s4/run5.log`). Arms were fixed before seeing scores. With this many
+comparisons, treat small differences as suggestive at most.
+
+| | accuracy | vs transfer | speedup at 8K |
+|---|---:|---:|---:|
+| transfer (rank 512) | 69.6 | | 3.21x |
+| + last 512 tokens read natively | 71.3 | +1.7 +- 3.0 | 2.62x |
+| + 512 tokens of excerpts read natively | 71.6 | +2.0 +- 4.1 | 2.42x |
+| averaging with the 1.7B's vote | 62.3 | -7.2 +- 5.4 | |
+| **14B with only the 512 excerpt tokens (control)** | 66.1 | -3.5 +- 5.6 | |
+| diagnostic: mapped keys, native values | 72.8 | +3.2 +- 3.1 | not usable |
+| diagnostic: native keys, mapped values | 74.2 | +4.6 +- 4.1 | not usable |
+
+None of the usable fixes is a clear gain. The loss is split between keys and values. The excerpt control matters most: these
+questions do not yet show that transfer beats simple keyword retrieval.
 
 `gpu/s4/probe.log` has higher ratios (about 4x at 8K) from a card capped at 175W with random weights. Do not quote those.
 

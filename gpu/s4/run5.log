@@ -1,0 +1,42 @@
+15:21:34 loaded
+15:21:34 scored 0/345
+15:23:01 scored 60/345
+15:24:24 scored 120/345
+15:25:54 scored 180/345
+15:27:01 scored 240/345
+15:28:24 scored 300/345
+15:29:13   QuALITY native 14B                   acc  80.0  vs transfer +10.4 +- 4.1  vs 1.7B +22.0 +- 6.0  vs 14B  +0.0 +- 0.0
+15:29:13   QuALITY small 1.7B alone             acc  58.0  vs transfer -11.6 +- 6.1  vs 1.7B  +0.0 +- 0.0  vs 14B -22.0 +- 6.0
+15:29:13   QuALITY transfer                     acc  69.6  vs transfer  +0.0 +- 0.0  vs 1.7B +11.6 +- 6.1  vs 14B -10.4 +- 4.1
+15:29:13   QuALITY transfer + last 512 native   acc  71.3  vs transfer  +1.7 +- 3.0  vs 1.7B +13.3 +- 6.1  vs 14B  -8.7 +- 3.9
+15:29:13   QuALITY diag: mapped K, native V     acc  72.8  vs transfer  +3.2 +- 3.1  vs 1.7B +14.8 +- 5.8  vs 14B  -7.2 +- 3.5
+15:29:13   QuALITY diag: native K, mapped V     acc  74.2  vs transfer  +4.6 +- 4.1  vs 1.7B +16.2 +- 5.9  vs 14B  -5.8 +- 3.6
+15:29:13   QuALITY 14B, no passage              acc  47.2  vs transfer -22.3 +- 6.5  vs 1.7B -10.7 +- 7.2  vs 14B -32.8 +- 6.4
+15:29:13   QuALITY 14B, excerpts only           acc  66.1  vs transfer  -3.5 +- 5.6  vs 1.7B  +8.1 +- 6.6  vs 14B -13.9 +- 5.2
+15:29:13   QuALITY transfer + excerpts          acc  71.6  vs transfer  +2.0 +- 4.1  vs 1.7B +13.6 +- 6.2  vs 14B  -8.4 +- 3.7
+15:29:13   QuALITY 1.7B + excerpts              acc  55.4  vs transfer -14.2 +- 6.2  vs 1.7B  -2.6 +- 3.7  vs 14B -24.6 +- 5.7
+15:29:13   QuALITY transfer + 1.7B vote         acc  62.3  vs transfer  -7.2 +- 5.4  vs 1.7B  +4.3 +- 3.3  vs 14B -17.7 +- 5.8
+15:29:13   QuALITY no passage + 1.7B vote       acc  58.8  vs transfer -10.7 +- 5.8  vs 1.7B  +0.9 +- 3.1  vs 14B -21.2 +- 5.9
+15:29:19   TTFT 2048 native 14B                      354.9 ms 1.00x
+15:29:19   TTFT 2048 transfer                        169.6 ms 2.09x
+15:29:19   TTFT 2048 transfer + last 512 native      208.8 ms 1.70x
+15:29:19   TTFT 2048 transfer + excerpts             254.6 ms 1.39x
+15:29:37   TTFT 8192 native 14B                     1368.4 ms 1.00x
+15:29:37   TTFT 8192 transfer                        425.8 ms 3.21x
+15:29:37   TTFT 8192 transfer + last 512 native      522.5 ms 2.62x
+15:29:37   TTFT 8192 transfer + excerpts             565.3 ms 2.42x
+15:29:37 recording answers: first question of the first 12 articles, all kept
+15:29:45   How much time has passed between Blake's night with Eldoria  | ttft native 14B 1.11s, transfer 0.37s, small 1.7B alone 0.21s
+15:29:52   Why did the Tr'en leave Korvin's door unlocked and a weapon  | ttft native 14B 1.01s, transfer 0.34s, small 1.7B alone 0.20s
+15:30:01   What is the most likely meaning of the slang O.Q.? (in twent | ttft native 14B 1.15s, transfer 0.38s, small 1.7B alone 0.22s
+15:30:09   What does the gold band that Ro put on Na's wrist mean for t | ttft native 14B 1.11s, transfer 0.37s, small 1.7B alone 0.21s
+15:30:17   Who is Billy? | ttft native 14B 1.07s, transfer 0.36s, small 1.7B alone 0.20s
+15:30:25   Why is course change dangerous? | ttft native 14B 1.14s, transfer 0.37s, small 1.7B alone 0.22s
+15:30:32   Which of the following is a false statement about the 98th c | ttft native 14B 0.93s, transfer 0.33s, small 1.7B alone 0.19s
+15:30:38   What did the author intend the lesson of the passage to be? | ttft native 14B 0.73s, transfer 0.27s, small 1.7B alone 0.15s
+15:30:49   What is the nature of the relationship between Georges and R | ttft native 14B 1.26s, transfer 0.42s, small 1.7B alone 0.25s
+15:30:57   What was the overall relationship like between Splinter and  | ttft native 14B 1.11s, transfer 0.37s, small 1.7B alone 0.21s
+15:31:06   What is the relationship like between Yasak and Koroby? | ttft native 14B 1.07s, transfer 0.35s, small 1.7B alone 0.21s
+15:31:15   Why did the supreme ruler deliver a scroll message to Jorgen | ttft native 14B 1.15s, transfer 0.38s, small 1.7B alone 0.22s
+15:31:15 STAGE5 DONE
+S5EXIT 0
