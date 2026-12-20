@@ -8,10 +8,11 @@ Linear Mapping for Prefill Reuse") and OneTriangle's public post on cache transf
 smaller samples, and does not claim to match or beat their results. AI tools helped build the code and this write-up.
 
 **Short version (Qwen3-1.7B -> 14B):** the 1.7B reads the passage, a rank-512 map translates its cache, and the 14B reads only the
-question. Time to first token is 3.2x faster at 8K tokens and 3.7x at 32K. Accuracy is 84.0% on RACE (14B 89.0, 1.7B 72.8) and 69.6%
-on QuALITY's long articles (14B 80.0, 1.7B 58.0). Most of the speedup over the first version came from running the map in 16-bit, not
-from SVD. On QuALITY, giving the 14B 512 tokens picked by keyword matching scores 66.1%, which is within the margin of error of the
-transfer. If the question is transferred too, the result does not beat the 1.7B alone.
+question. Time to first token is 3.2x faster at 8K tokens and 3.7x at 32K. Accuracy is 84.0% on RACE (14B 89.0, 1.7B 72.8) and 68.5%
+on QuALITY's long articles (14B 79.2, 1.7B 58.6; all 2,086 validation questions). Most of the speedup over the first version came from running the map in 16-bit, not
+from SVD. On a 345-question subset of QuALITY, giving the 14B 512 tokens picked by keyword matching scores 66.1% against 69.6% for the
+transfer, which is within the margin of error. If the question is transferred too, the result did not beat the 1.7B alone when answering
+with a letter, but did (46.4 against 40.2 on ARC) when scoring the text of each answer.
 
 **[Try the interactive explainer](https://abhinavships.github.io/kv-transfer-repro/demo/)**: how it works from the basics, with a
 speed race, an SVD slider and recorded answers.
@@ -50,8 +51,8 @@ and 3.22x with SVD:
 ![Time to first token at 8K tokens for each combination of SVD and 16-bit maths](results/charts/speed_breakdown.png)
 
 Two limits. The 0% against 88% comparison is from the small pair; on an early, untrained 14B map at rank 256 the two kinds of SVD were
-much closer and both did badly (`gpu/run.log`). And low-rank regression is a known technique; I have not seen it used on these maps,
-but I have not done a full literature review.
+much closer and both did badly (`gpu/run.log`). And this is not a new idea: low-rank regression is a known technique, and
+[RaReCache](https://arxiv.org/abs/2610.11358) uses it for cross-model cache maps too, and also reports a speedup from 16-bit maths.
 
 ## Results at a glance
 
@@ -75,6 +76,27 @@ Charts are drawn from the result files by `results/plots.py`; the demo page by `
 - Calibration text is FineWeb-Edu: 300 documents on the Mac, 500 on the GPU.
 - "21/28 layers" runs only the first 21 source layers. "SVD r" compresses the maps to rank r; "query SVD" weights that
   compression by what the target's attention reads. K512/V256 means rank 512 for keys and 256 for values.
+
+## Results: stage 8, the same tests and model pair as OneTriangle
+
+OneTriangle publishes results for this exact pair, Qwen3-1.7B -> 14B ([transfer benchmarks](https://onetriangle.ai/blog/transfer-benchmarks),
+n=500 per test). This runs the existing rank-512 map, with no new training, on QuALITY and on ARC-Challenge scored by the likelihood of each
+answer's text (`gpu/stage8.py`, `gpu/s7/run.log`). "Gap closed" is (transfer - small) / (large - small).
+
+| | 1.7B alone | transfer | 14B | gap closed |
+|---|---:|---:|---:|---:|
+| QuALITY, OneTriangle (n=500) | 54.0 | 63.5 | 79.0 | 38% |
+| QuALITY, this repo (n=2,086, 115 articles) | 58.6 | 68.5 | 79.2 | 48% (95% interval 38 to 57) |
+| ARC, OneTriangle (n=500) | 39.0 | 48.0 | 56.5 | 51% |
+| ARC, this repo (first 500 test items) | 39.4 | 45.4 | 58.4 | 32% (12 to 49) |
+| ARC, this repo (all 1,172) | 40.2 | 46.4 | 58.7 | 34% (21 to 46) |
+
+**Neither test shows who is better.** The rule set before the run was that "ahead" means our whole interval is above their figure. QuALITY
+just misses it: the interval's lower end is a hair under 38%. ARC is lower than theirs. The intervals cover only our side; their own sampling
+error at n=500 is large as well. It is also not a head-to-head: their question choice and prompts are not fully published.
+
+On QuALITY the article is transferred and the 14B reads the question itself; with no article the 14B scores 45.4. On ARC everything but the
+last prompt token is transferred. 345 of the QuALITY questions were already used in stages 4 and 5; on the other 1,741 the gap closed is 47%.
 
 ## Results: stage 4, compressed map
 
@@ -242,14 +264,14 @@ Time to first token, median of 3 timed runs:
 
 ## Compared with OneTriangle's published results
 
-Not a head-to-head: different models, GPUs and question sets. Their figures are from their
-[post](https://onetriangle.ai/blog/cache-transfer) and site, read on 2026-12-19; some of their latency figures are projections.
+Not a head-to-head: different GPUs, prompts and question sets. Their figures are from their
+[post](https://onetriangle.ai/blog/cache-transfer), [benchmarks page](https://onetriangle.ai/blog/transfer-benchmarks) and site, read in December 2026; some of their latency figures are projections.
 
 | | OneTriangle | this repo |
 |---|---|---|
 | Qwen3 1.7B -> 14B speedup | 3.0-4.0x (H100) | 3.2x at 8K, 3.7x at 32K (A100) |
-| QuALITY: small / transfer / large | 78 / 84 / 94 (4B -> 27B, n=100) | 58.0 / 69.6 / 80.0 (1.7B -> 14B, n=345) |
-| ARC-Challenge: small / transfer / large | 68 / 94 / 99 (n=100) | 71.8 / 71.8 / 92.6 (question transferred too, uncompressed map) |
+| QuALITY, 1.7B -> 14B: small / transfer / large | 54.0 / 63.5 / 79.0 (n=500) | 58.6 / 68.5 / 79.2 (n=2,086) |
+| ARC-Challenge, 1.7B -> 14B: small / transfer / large | 39.0 / 48.0 / 56.5 (n=500) | 39.4 / 45.4 / 58.4 (n=500) |
 | maths, reasoning, code | reported | not tested |
 | longest quality test | about 150K tokens | 16K tokens |
 
@@ -302,6 +324,8 @@ python kv14b.py --tiny           # small CPU smoke test with random weights
 python kv14b.py                  # stage 1
 python stage2.py                 # stage 2 (80GB card)
 python stage3.py                 # passage-only transfer, reuses stage 2's maps
+cd .. && python gpu/get_stage7.py && python gpu/get_quality_all.py && cd gpu
+python stage8.py                 # OneTriangle's tests (40GB card); needs factors_r512.pt from compress_local.py here
 ```
 
 `gpu/remote_run.sh`, `gpu/watch.sh` and the scripts in `gpu/s2/` are the wrappers I used on a rented Vast.ai machine. They

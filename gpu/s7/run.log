@@ -1,0 +1,35 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+16:50:55 loaded
+16:50:58 longest article 8416 tokens, peak 37.3 GB
+16:50:58 scored ARC 0/1172
+16:53:14 scored ARC 200/1172
+16:55:27 scored ARC 400/1172
+16:57:42 scored ARC 600/1172
+16:59:56 scored ARC 800/1172
+17:02:11 scored ARC 1000/1172
+17:04:08   ARC first 500 native 14B          58.4
+17:04:08   ARC first 500 transfer            45.4
+17:04:08   ARC first 500 small 1.7B alone    39.4
+17:04:08   ARC first 500 gap closed 32% (95% 12 to 49), OneTriangle 51%  n=500 groups=500
+17:04:09   ARC all native 14B          58.7
+17:04:09   ARC all transfer            46.4
+17:04:09   ARC all small 1.7B alone    40.2
+17:04:09   ARC all gap closed 34% (95% 21 to 46), OneTriangle 51%  n=1172 groups=1172
+17:04:09 scored QuALITY 0/2086
+17:05:08 scored QuALITY 200/2086
+17:05:58 scored QuALITY 400/2086
+17:06:51 scored QuALITY 600/2086
+17:07:46 scored QuALITY 800/2086
+17:08:41 scored QuALITY 1000/2086
+17:09:38 scored QuALITY 1200/2086
+17:10:36 scored QuALITY 1400/2086
+17:11:31 scored QuALITY 1600/2086
+17:12:22 scored QuALITY 1800/2086
+17:13:19 scored QuALITY 2000/2086
+17:13:40   QuALITY all native 14B          79.2
+17:13:40   QuALITY all transfer            68.5
+17:13:40   QuALITY all small 1.7B alone    58.6
+17:13:40   QuALITY all 14B, no passage     45.4
+17:13:40   QuALITY all gap closed 48% (95% 38 to 57), OneTriangle 38%  n=2086 groups=115
+17:13:40 STAGE8 DONE
+EXIT CODE 0

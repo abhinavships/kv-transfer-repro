@@ -16,3 +16,5 @@ gpu/quality.json
 # model maps (GB-sized)
 gpu/maps/
 *.part
+gpu/stage7_data.json
+gpu/quality_all.json
