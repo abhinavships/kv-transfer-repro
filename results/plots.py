@@ -4,7 +4,7 @@ from pathlib import Path
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 R = Path(__file__).resolve().parent.parent; OUT = R / "results/charts"; OUT.mkdir(exist_ok=True)
-J = lambda p: json.loads((R / p).read_text()); s4, s2, ab = J("gpu/s4/stage4.json"), J("gpu/s2/stage2.json"), J("gpu/s4/ablate.json")
+J = lambda p: json.loads((R / p).read_text()); s4, s2, ab = J("gpu/s4/stage4.json"), J("gpu/s2/stage2.json"), J("gpu/s4/ablate.json"); s8 = J("gpu/s7/stage8.json")
 INK, BIG, SM, MUTE, LINE, PALE = "#1d1d1f", "#0071e3", "#d9660a", "#5f5f66", "#e3e3e8", "#b9b9c2"
 plt.rcParams.update({"font.family": ["Helvetica Neue", "Arial", "DejaVu Sans"], "font.size": 12, "axes.spines.top": False, "axes.spines.right": False, "axes.spines.left": False, "axes.edgecolor": PALE, "axes.labelcolor": MUTE, "xtick.color": INK, "ytick.color": MUTE, "ytick.major.size": 0, "xtick.major.size": 0, "axes.titlesize": 13, "axes.titleweight": "bold", "axes.titlelocation": "left", "axes.grid.axis": "y", "grid.color": LINE, "axes.axisbelow": True, "legend.frameon": False})
 pct = lambda v: 100 * sum(v) / len(v); med = lambda v: st.median(v[1:])
@@ -16,10 +16,10 @@ f, (a, c) = plt.subplots(1, 2, figsize=(12, 4.6), sharey=True, gridspec_kw={"wid
 def bars(ax, i, vals, ctl=None):
     for j, (v, col) in enumerate(zip(vals, (SM, INK, BIG))): ax.bar(i + (j - 1) * .27, v, .25, color=col); ax.text(i + (j - 1) * .27, v + 1.2, f"{v:.0f}", ha="center", color=INK, fontweight="bold")
     if ctl: ax.plot([i - .43, i + .43], [ctl] * 2, "--", color=PALE, lw=2); ax.plot([i - .43, i + .43], [ctl] * 2, "--", color=MUTE, lw=1.2)
-for i, (k, n) in enumerate((("RACE", "RACE-high\nn=500"), ("QuALITY", "QuALITY (long articles)\nn=345"))): d = s4[k]; bars(a, i, [pct(d[x]) for x in ("small 1.7B alone", "SVD 512", "native 14B")], pct(d["14B, no passage"]))
+for i, (k, n) in enumerate(((s4["RACE"], "SVD 512"), (s8["QuALITY all"], "transfer"))): bars(a, i, [pct(k[x]) for x in ("small 1.7B alone", n, "native 14B")], pct(k["14B, no passage"]))
 for i, k in enumerate(("ARC-Challenge", "RACE-high", "HellaSwag")): d = s2[f"main|acc|{k}"]; bars(c, i, [pct(d[x]) for x in ("small 1.7B alone", "K=12 + KL training", "native 14B")])
-a.set_xticks([0, 1], ["RACE-high\nn=500", "QuALITY (long articles)\nn=345"]); c.set_xticks([0, 1, 2], [f"{k}\nn=500" for k in ("ARC-Challenge", "RACE-high", "HellaSwag")])
-a.set_title("Passage transferred, question read directly"); c.set_title("Everything transferred, question included (harder)"); a.set_ylim(0, 104); a.set_ylabel("accuracy, %"); [x.grid(axis="y") for x in (a, c)]
+a.set_xticks([0, 1], ["RACE-high\nn=500", "QuALITY (long articles)\nn=2,086"]); c.set_xticks([0, 1, 2], [f"{k}\nn=500" for k in ("ARC-Challenge", "RACE-high", "HellaSwag")])
+a.set_title("Only the passage transferred"); c.set_title("Everything transferred, question included (harder)"); a.set_ylim(0, 104); a.set_ylabel("accuracy, %"); [x.grid(axis="y") for x in (a, c)]
 f.legend([plt.Rectangle((0, 0), 1, 1, color=x) for x in (SM, INK, BIG)] + [plt.Line2D([], [], ls="--", color=MUTE)], ["1.7B alone", "transfer (1.7B reads, 14B answers)", "14B alone", "14B without the passage"], loc="upper center", ncol=4, bbox_to_anchor=(.5, 1.06)); save(f, "quality.png")
 
 # 2. time to first token by context
@@ -52,3 +52,12 @@ c.set_ylim(0, .21); c.set_xlim(0, 1.15); c.set_xlabel("numbers in the map, billi
 f, a = plt.subplots(figsize=(12, 3.2)); B = [("14B reads it natively", "native 14B", BIG), ("full map, 32-bit", "full, fp32", PALE), ("SVD rank 512, 32-bit", "rank 512, fp32", PALE), ("full map, 16-bit", "full, bf16", PALE), ("SVD rank 512, 16-bit", "rank 512, bf16", INK)]; nat = med(ab["native 14B|8192"])
 for i, (t, k, col) in enumerate(B): m = med(ab[k + "|8192"]); a.barh(-i, 1e3 * m, .62, color=col); a.text(1e3 * m + 12, -i, f"{1e3*m:.0f} ms   {nat/m:.2f}x", va="center", fontweight="bold")
 a.set_yticks([-i for i in range(5)], [b[0] for b in B]); a.tick_params(axis="y", colors=INK); a.set_xlim(0, 1600); a.set_xlabel("time to first token at 8K tokens, ms"); save(f, "speed_breakdown.png"); print("ok", sorted(p.name for p in OUT.iterdir()), v, fk)
+
+# 6. same pair as OneTriangle (their published figures, n=500 per test)
+f, ax = plt.subplots(1, 2, figsize=(12, 4.6), sharey=True, gridspec_kw={"wspace": .06}); K = ("small 1.7B alone", "transfer", "native 14B")
+for a, t, them, k in ((ax[0], "QuALITY (long articles)", (54, 63.5, 79), "QuALITY all"), (ax[1], "ARC-Challenge (short questions)", (39, 48, 56.5), "ARC first 500")):
+    us = [pct(s8[k][x]) for x in K]; n = len(s8[k][K[0]]); m, lo, hi = (100 * x for x in s8[k + "|gap"]); a.set_title(t); a.set_ylim(0, 100); a.grid(axis="y")
+    for i, v in enumerate((them, us)):
+        for j, (y, col) in enumerate(zip(v, (SM, INK, BIG))): a.bar(i + (j - 1) * .27, y, .25, color=col); a.text(i + (j - 1) * .27, y + 1.2, f"{y:.1f}", ha="center", color=INK)
+    g = 100 * (them[1] - them[0]) / (them[2] - them[0]); a.set_xticks([0, 1], [f"OneTriangle, published, n=500\ngap closed {g:.0f}%", f"this repo, n={n:,}\ngap closed {m:.0f}%\n(95% interval {lo:.0f} to {hi:.0f})"])
+ax[0].set_ylabel("accuracy, %"); f.legend([plt.Rectangle((0, 0), 1, 1, color=x) for x in (SM, INK, BIG)], ["1.7B alone", "transfer (1.7B reads, 14B answers)", "14B alone"], loc="upper center", ncol=3, bbox_to_anchor=(.5, 1.06)); save(f, "onetriangle.png")

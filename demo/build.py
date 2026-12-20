@@ -5,12 +5,13 @@ R = Path(__file__).resolve().parent.parent; S4, S2 = R / "gpu/s4", R / "gpu/s2"
 d, s2 = json.loads((S4 / "stage4.json").read_text()), json.loads((S2 / "stage2.json").read_text())
 med = lambda v: 1e3 * st.median(v[1:])
 ttft = [dict(n=n, nat=med(t["native 14B"]), our=med(t["SVD 512 + retrain"]), sm=med(t["(1.7B prefill only)"])) for n in (1024, 2048, 4096, 8192, 16384, 32768) for t in [d[f"ttft_final|{n}"]]]
+s8 = json.loads((R / "gpu/s7/stage8.json").read_text()); d["QuALITY all"], d["QuALITY all|group"] = {**s8["QuALITY all"], "SVD 512": s8["QuALITY all"]["transfer"]}, s8["QuALITY all|group"]
 def acc(name, title, sub):
     A, g = d[name], d[name + "|group"]; m = lambda a: 100 * sum(A[a]) / len(A[a]); x = [a - b for a, b in zip(A["SVD 512"], A["small 1.7B alone"])]; mu = sum(x) / len(x)
     e = {}
     for i, k in enumerate(g): e[k] = e.get(k, 0) + x[i] - mu
     G = len(e); h = 196 * math.sqrt(G / (G - 1) * sum(v * v for v in e.values())) / len(x); return dict(t=title, s=sub, nat=m("native 14B"), our=m("SVD 512"), sm=m("small 1.7B alone"), d=f"{100*mu:.1f}", lo=f"{100*mu-h:.1f}", hi=f"{100*mu+h:.1f}", ctl=m("14B, no passage"))
-a = [acc("RACE", "Short passages", "RACE, 500 exam questions"), acc("QuALITY", "Long articles", "QuALITY, 345 questions on 115 articles")]
+a = [acc("RACE", "Short passages", "RACE, 500 exam questions"), acc("QuALITY all", "Long articles", "QuALITY, 2,086 questions on 115 articles")]
 var = re.search(r"\{64:.*\}", (S4 / "compress.log").read_text()).group(0); var = eval(var, {"__builtins__": {}})
 rec = [round(100 * st.mean(d[f"recall|{n}"]["SVD 512"])) for n in (8192, 16384)]
 kl = [s2["val_kl"].get("4"), min(v for _, v in s2["train"])] if "train" in s2 else [s2["val_kl"]["4"], None]

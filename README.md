@@ -91,6 +91,8 @@ answer's text (`gpu/stage8.py`, `gpu/s7/run.log`). "Gap closed" is (transfer - s
 | ARC, this repo (first 500 test items) | 39.4 | 45.4 | 58.4 | 32% (12 to 49) |
 | ARC, this repo (all 1,172) | 40.2 | 46.4 | 58.7 | 34% (21 to 46) |
 
+![Accuracy on QuALITY and ARC for OneTriangle's published figures and this repo, same model pair](results/charts/onetriangle.png)
+
 **Neither test shows who is better.** The rule set before the run was that "ahead" means our whole interval is above their figure. QuALITY
 just misses it: the interval's lower end is a hair under 38%. ARC is lower than theirs. The intervals cover only our side; their own sampling
 error at n=500 is large as well. It is also not a head-to-head: their question choice and prompts are not fully published.
@@ -262,6 +264,23 @@ Time to first token, median of 3 timed runs:
 | 8192 | 5.265 s | 4.355 s (1.21x) | 3.050 s (1.73x) |
 | 16384 | 14.296 s | 13.536 s (1.06x) | 9.419 s (1.52x) |
 
+**Re-reading the worst-mapped tokens: no clear gain.** RaReCache has the large model recompute the tokens the map handles worst. I tried it
+on this pair's dev data, everything but "Answer:" transferred (`gpu/recompute_test.py`, `results/mac/recompute.log`; change against plain
+transfer, +- is a 95% interval):
+
+| | ARC validation (n=250) | RACE (n=150) |
+|---|---:|---:|
+| plain transfer | 55.6 | 58.7 |
+| recompute 10%, rank disagreement | +3.2 +- 4.4 | +7.3 +- 7.0 |
+| recompute 30%, rank disagreement | +3.6 +- 6.0 | +6.7 +- 7.8 |
+| recompute 30%, random tokens | +3.6 +- 5.4 | +0.0 +- 6.9 |
+| recompute 30%, last tokens | +6.4 +- 6.1 | +5.3 +- 8.9 |
+| native 1.7B | +18.4 +- 6.7 | +15.3 +- 7.8 |
+
+Of the 28 comparisons (14 settings on two tests), 5 just clear their interval, but two of those are the random and last-token controls, so the selector shows no
+clear advantage. RaReCache calibrates on task-matched text and this map
+saw only web text, so this is not evidence against their method. It was not run on the 14B.
+
 ## Compared with OneTriangle's published results
 
 Not a head-to-head: different GPUs, prompts and question sets. Their figures are from their
@@ -325,6 +344,7 @@ python kv14b.py                  # stage 1
 python stage2.py                 # stage 2 (80GB card)
 python stage3.py                 # passage-only transfer, reuses stage 2's maps
 cd .. && python gpu/get_stage7.py && python gpu/get_quality_all.py && cd gpu
+python stage7.py --tiny          # linked facts, MuSiQue, MMLU, GSM8K: written and smoke-tested, never run on the real models
 python stage8.py                 # OneTriangle's tests (40GB card); needs factors_r512.pt from compress_local.py here
 ```
 
