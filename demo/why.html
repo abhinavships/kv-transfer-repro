@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Less waiting, honestly</title>
+<meta name="claude:search" content="A plain-language page on what faster AI document reading could be useful for. Pick a document length and race two ways of reading it at the measured speed, see how many answers are lost in exchange, and work out the computer time saved for a given workload. White, black and safety yellow, with grids of small pages. An impact explainer for a research project on KV cache transfer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f4f4f0);--soft:light-dark(#5a5a56,#b3b3ac);--slab:light-dark(#d8d8d4,#33332f);--page:light-dark(#fff,#4a4a45);--y:#ffe600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+section{padding:clamp(36px,5vw,72px) max(5vw,16px)}section>*{max-width:1240px;margin-inline:auto}.slab{background:var(--slab)}
+h1,h2{font-weight:500;line-height:1.05;letter-spacing:-.02em;margin:0 auto 16px;text-wrap:balance}h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:19px;font-weight:600;margin:0 0 4px}
+p{margin:0 0 12px;max-width:66ch}section>p{margin-inline:auto;max-width:1240px}section>p>span{display:block;max-width:66ch}.soft{color:var(--soft)}.slab .soft{color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
+.sheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(26px,1fr));gap:5px;margin-top:12px;min-height:150px;align-content:start}
+.sheets i{aspect-ratio:3/4;background:var(--page);border:1px solid var(--ink)}.sheets i.on{background:var(--ink)}.fast .sheets i.on{background:var(--y);border-color:#111}
+.big{font-size:clamp(34px,5vw,56px);line-height:1;font-weight:500;font-variant-numeric:tabular-nums}
+.ctl{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:end;margin-block:20px}.ctl label{flex:1 1 220px;font-weight:500}
+input{width:100%;font:inherit;font-size:16px;color:inherit}input[type=range]{height:44px;accent-color:var(--ink);display:block}input[type=number]{height:44px;padding:0 12px;background:var(--bg);border:1px solid var(--ink);display:block;margin-top:4px}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 22px;background:var(--ink);color:var(--bg);border:0;cursor:pointer}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.row{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr) 76px;gap:14px;align-items:center;margin-block:12px}.bar{height:34px;background:var(--slab)}.bar b{display:block;height:100%;background:var(--ink)}.bar.y b{background:var(--y);border:1px solid #111}.row strong{font-size:24px;font-weight:500;text-align:right}
+.list>div{border-top:1px solid var(--ink);padding:14px 0}.list p{margin:0}a{color:inherit;text-underline-offset:3px}
+@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}#race{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.row{grid-template-columns:minmax(0,1fr) auto;gap:4px 14px}.row .bar{grid-column:1/-1;grid-row:2}}
+</style></head><body>
+<section class="slab">
+<h1>An AI that reads your long document sooner</h1>
+<p><span>Before a large AI model can answer a question about a document, it has to read all of it. Here a small model reads instead and passes on its memory. The large model then only reads your question.</span></p>
+<div class="ctl"><label for="len"><span id="lenT"></span><input type="range" id="len" min="0" max="5" value="5"></label><button id="go">Race them at real speed</button></div>
+<div class="two" id="race"><div><h3>Large model reads it all</h3><div class="big" id="tA"></div><div class="sheets" id="gA"></div></div><div class="fast"><h3>Small model reads, large answers</h3><div class="big" id="tB"></div><div class="sheets" id="gB"></div></div></div>
+<p style="margin-top:20px"><span>Time until the first word of the answer, measured on one NVIDIA A100 with one reader at a time. A page here is about 650 tokens, roughly 500 words.</span></p>
+</section>
+<section>
+<h2>The price is some wrong answers</h2>
+<p><span>We asked 2,086 questions about 115 long articles. Reading through the small model beats using the small model alone, but it gets about 11 more questions in every 100 wrong than the large model reading for itself.</span></p>
+<div id="acc"></div>
+<p class="soft" style="margin-top:16px"><span>Share of multiple-choice questions answered correctly (QuALITY). The large model guessing without the article scores 45%.</span></p>
+</section>
+<section class="slab"><div class="two">
+<div><h2>Where it could help</h2><p>These are ideas for uses. Nobody relies on this yet.</p><div class="list">
+<div><h3>A caller waiting at a help desk</h3><p>Staff ask about a 50-page rulebook while someone is on the line. The first word comes about 5 seconds sooner, and staff check it against the page.</p></div>
+<div><h3>A clinic, school or council with one shared machine</h3><p>Some places keep documents on site and cannot rent more computers. Shorter reads mean shorter queues on the machine they own.</p></div>
+<div><h3>Starting small, then asking for help</h3><p>A cheap model handles a long chat. When a question gets hard, a larger one takes over without rereading everything.</p></div>
+<div><h3>A first pass over many documents</h3><p>Sorting reports to decide which ones a person should read, where a miss can be caught later.</p></div></div></div>
+<div><h2>Where it should not be used</h2><p>Speed is no help if the answer must be right.</p><div class="list">
+<div><h3>Medical, legal or benefits decisions</h3><p>Losing 11 answers in 100 is too many when one wrong answer harms someone.</p></div>
+<div><h3>Short documents</h3><p>At one or two pages the saving is under a tenth of a second.</p></div>
+<div><h3>Many questions about one document</h3><p>Ordinary caching already lets a large model read once and answer many times, with nothing lost.</p></div>
+<div><h3>When a keyword search would do</h3><p>Giving the large model 512 tokens of matching excerpts scored 66%, against 70% for this method on the same 345 questions. That gap is within the margin of error.</p></div></div></div>
+</div></section>
+<section>
+<h2>What it would save you</h2>
+<div class="ctl"><label for="docs">Documents read per day<input type="number" id="docs" min="1" max="100000000" value="10000"></label><label for="len2"><span id="len2T"></span><input type="range" id="len2" min="0" max="5" value="5"></label></div>
+<div class="two" aria-live="polite"><div><div class="big" id="hrs"></div><p>of computer time saved per day, reading one document at a time</p></div><div><div class="big" id="kwh"></div><p>of electricity per day, if the card ran at its 300 W limit throughout. This is an estimate; we did not measure power.</p></div></div>
+<p class="soft"><span>The electricity saving is small. The real gain is less waiting, and more people served by a machine you already have. Busy servers read many documents at once, which would change these figures, and we have not tested that.</span></p>
+</section>
+<section class="slab"><h2>What this project adds</h2>
+<p><span>The idea is not ours: NVIDIA and OneTriangle published it first. This is an independent, open check of it on one pair of models, Qwen3-1.7B and Qwen3-14B. Anyone can rerun the code, and the experiments that failed are published next to the ones that worked.</span></p>
+<p><span><a href="https://github.com/abhinavships/kv-transfer-repro">Code and every result</a> &nbsp; <a href="https://abhinavships.github.io/kv-transfer-repro/demo/">How it works, step by step</a> &nbsp; <a href="https://arxiv.org/abs/2608.03893">NVIDIA's paper</a></span></p></section>
+<script>{
+const T=[[1024,207.8,137.8],[2048,355.3,171.6],[4096,675.1,254.3],[8192,1367.7,426.1],[16384,2983.7,857.6],[32768,7080.5,1916.1]]; // tokens, ms large alone, ms transfer: gpu/s4/run.log part 5
+const $=i=>document.getElementById(i),N=T.map(t=>Math.max(1,Math.round(t[0]/650))),s=ms=>(ms/1e3).toFixed(2)+' s',pg=i=>N[i]+(N[i]>1?' pages':' page');let raf;
+const paint=(g,t,ms,full)=>{const k=$(g).children,n=Math.floor(k.length*Math.min(1,ms/full)+1e-9);for(let j=0;j<k.length;j++)k[j].classList.toggle('on',j<n);$(t).textContent=s(Math.min(ms,full))};
+const show=ms=>{const t=T[$('len').value];paint('gA','tA',ms,t[1]);paint('gB','tB',ms,t[2])};
+const set=()=>{cancelAnimationFrame(raf);const i=+$('len').value;$('lenT').textContent='Document length: '+pg(i);for(const g of['gA','gB'])$(g).innerHTML='<i></i>'.repeat(N[i]);show(1e9)};
+$('len').oninput=set;$('go').onclick=()=>{cancelAnimationFrame(raf);const a=performance.now(),end=T[$('len').value][1],f=()=>{const d=performance.now()-a;show(d);if(d<end)raf=requestAnimationFrame(f)};f()};
+$('acc').innerHTML=[['Small model alone',58.6],['Small reads, large answers',68.5,1],['Large model reads it all',79.2]].map(([n,v,y])=>`<div class="row"><span>${n}</span><div class="bar${y?' y':''}"><b style="width:${v}%"></b></div><strong>${v}%</strong></div>`).join('');
+const calc=()=>{const i=+$('len2').value,n=Math.max(0,+$('docs').value||0),h=n*(T[i][1]-T[i][2])/36e5,f=(x,u)=>x.toLocaleString('en',{maximumFractionDigits:x<10?1:0})+' '+u;$('len2T').textContent='Length of each: '+pg(i);$('hrs').textContent=h<1?f(h*60,'minutes'):f(h,'hours');$('kwh').textContent=f(h*.3,'kWh')};
+$('docs').oninput=$('len2').oninput=calc;
+const hot=window.claude?.hot,ids=['len','docs','len2'],start=d=>{for(const i of ids)if(d?.[i]!=null)$(i).value=d[i];set();calc()};
+hot?.snapshot?.(()=>Object.fromEntries(ids.map(i=>[i,$(i).value])));hot?.ready?hot.ready(start):start({});
+}</script></body></html>

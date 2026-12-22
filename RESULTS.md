@@ -268,6 +268,93 @@ Of the 28 comparisons (14 settings on two tests), 5 just clear their interval, b
 clear advantage. RaReCache calibrates on task-matched text and this map
 saw only web text, so this is not evidence against their method. It was not run on the 14B.
 
+## Results: mapped keys are too small, and resizing them restores recall (0.6B -> 1.7B, Mac)
+
+Least squares predicts averages, so mapped keys keep only 76% of the spread of real ones. `manifold.py` resizes the keys after the map, with
+no training. Settings were fixed on other documents first (`manifold_dev.log`); this is the held-out run (`results/mac/manifold_test.log`):
+
+| | codes @ 4K (n=50) | codes @ 8K (n=30) | KL (n=36) | ARC (n=300) | RACE (n=300) |
+|---|---:|---:|---:|---:|---:|
+| plain map | 22% | 13% | 0.113 | 55.3 | 61.7 |
+| scale: one number per head | 98% | 93% | 0.083 | 54.0 (-1.3 +- 2.6) | 65.0 (+3.3 +- 3.6) |
+| sphere: each key resized to the length Qwen3's key normalisation gives | 100% | 100% | 0.075 | 53.0 (-2.3 +- 3.0) | 64.7 (+3.0 +- 3.7) |
+| control: sphere factors given to the wrong tokens | 90% | 87% | 0.089 | 54.0 (-1.3 +- 3.3) | 62.0 (+0.3 +- 3.3) |
+
+Recall is a large gain; ARC and RACE show no clear change. The control shows that most of it comes from the overall size, not the per-token
+factor. Gaussian optimal transport between the two key distributions was tried on the development documents and broke the output (KL above 5).
+
+**Not a new idea.** [KV-Lingo](https://arxiv.org/abs/2609.32610) (Apple) maps keys before the normalisation and then applies it, which has the
+same effect, and [Plato's Key](https://arxiv.org/abs/2612.33762) reports the same shrinkage for single hidden states. This is a fix for maps that
+were already fitted after the normalisation, like the ones here.
+
+**Do not apply sphere to the 14B map as it is.** About 6 of 128 scale factors per layer are nearly zero, and they inflate the length about 36
+times. On the other dimensions the trained map reads 0.965 (`gpu/norm_check.py`), so its keys may already be close to the right size.
+
+## Targeted re-reading: the transferred memory as an index (stage 9)
+
+The 14B looks at the transferred memory with the question. Its own attention picks 1,024 tokens, and it reads those itself, either on
+top of the transferred memory ("reread own") or alone ("only own"). No new training. `gpu/stage9.py`, raw answers in `gpu/s9/stage9.json`.
+
+| | MuSiQue 8K (n=200) | QuALITY, first 8 questions of 115 articles (n=920) | linked facts 8K (n=60) |
+|---|---:|---:|---:|
+| native 14B | 34.5 | 79.2 | 11.7 |
+| **reread own** | **37.5** | **78.3** | 3.3 |
+| only own | 34.5 | 77.3 | 28.3 |
+| reread SP / only SP | 35.5 / 32.0 | 72.6 / 66.1 | 6.7 / 18.3 |
+| reread keyword / only keyword | 30.0 / 26.5 | 74.8 / 70.5 | 3.3 / 10.0 |
+| reread random | 18.5 | 72.0 | 6.7 |
+| transfer / with resized keys | 17.5 / 19.5 | 66.6 / 70.3 | 5.0 / 5.0 |
+| small 1.7B alone | 18.5 | 59.1 | 1.7 |
+| 14B, no document | 3.5 | 44.9 | 0.0 |
+
+"SP" is our version of speculative prefill (the 1.7B's attention picks), not its authors' code.
+
+The two comparisons fixed before running:
+
+- **M1, reread own beats transfer:** yes on MuSiQue (+20.0 +- 6.9) and QuALITY (+11.6 +- 2.6), no on linked facts (-1.7 +- 7.4).
+- **M2, reread own beats the best "only" arm:** not shown on MuSiQue (+3.0 +- 6.0) or QuALITY (+1.0 +- 1.9), and it lost on linked facts
+  (-25.0 +- 11.0). So the memory helps choose *where* to read; keeping it for the answer adds little or nothing we can show.
+
+Against the native 14B, reread own is +3.0 +- 5.2 on MuSiQue and -1.0 +- 1.7 on QuALITY. The clock stopped QuALITY part 2 after 614 more
+questions from 62 articles; over all 1,534, reread own is -0.8 +- 1.4 against native and +1.7 +- 1.5 against only own (exploratory).
+Resized keys: QuALITY +3.7 +- 1.6, ARC +0.9 +- 1.3 (n=1172, no clear change).
+
+Time to first word at 8,192 tokens (RTX 4090 48 GB, one request at a time): native 1887 ms, reread own 935 (2.0x), only SP 820, transfer 517,
+small 307, only keyword 227 (8.3x). "Only own" was not timed.
+
+Limits: one model pair and one run. The "own" picker had its heads chosen and a neutral question subtracted, while SP uses neither, so the gap between
+them may come from that tuning and not from using the 14B (the next section tests this on the small pair: mostly tuning). Linked facts is a weak test: answers were cut at 24 tokens, often mid-sentence, and even
+the native model scored 11.7. There is no text-retrieval baseline stronger than keyword overlap, and no batched-serving measurement.
+
+## Fair picker test: most of the gain was tuning, not the transferred memory
+
+Same head choice and neutral-question subtraction for both models, Qwen3-0.6B -> 1.7B, on the Mac (`picker.py`, `results/mac/picker.json`). Each
+picker chooses 1,024 tokens.
+
+| picker | supporting text found, MuSiQue 8K (n=200) | QuALITY answers, 1.7B reads only the picks (n=460, 115 articles) |
+|---|---:|---:|
+| 1.7B over transferred memory, tuned | 58.8 | 56.5 |
+| **0.6B over its own memory, tuned** | 56.1 | **58.0** |
+| 1.7B over its own memory, tuned | 62.1 | 57.8 |
+| 0.6B, speculative prefill (untuned) | 43.1 | 48.5 |
+| BM25 / keyword overlap | 47.4 / 44.9 | 52.8 / 52.0 |
+| random | 11.3 | 43.5 |
+| no document / reads everything | | 38.9 / 58.7 |
+
+The rule fixed before the run needed transferred memory to beat the tuned small model on both. It did on text found (+2.6 +- 1.7) and did not on answers
+(-1.5 +- 3.2), so **the claim that transferred memory is the better index is not supported**.
+
+Tuning the small model's own attention, with no transfer, added +13.1 +- 3.0 text found and +9.6 +- 4.8 QuALITY over speculative prefill, +8.7 +- 3.3 and
++5.2 +- 4.0 over BM25, and was -0.7 +- 4.0 against reading everything. Only the comparison with speculative prefill was planned; the others were
+computed afterwards. Limits: one small pair, our own version of speculative prefill, no speed measurement, and no neural retriever.
+Written MuSiQue answers were dropped after a 2-question smoke test.
+
+**The tuned picker is not new** (search on 2026-12-22). [QRHead](https://arxiv.org/abs/2506.09944) picks 16 heads from a small labelled set, subtracts a
+null query and passes the top chunks to a reader; it also suggests small models as retrievers for larger ones.
+[SkimPrefill](https://arxiv.org/abs/2611.24431) does small-picks-for-large with one head chosen on 50 synthetic documents.
+[DAPC](https://arxiv.org/abs/2612.08622) subtracts a neutral query, with compressors from 0.5B feeding a 7B reader. The subtraction goes back to
+[ICR](https://arxiv.org/abs/2410.02642). Ours is an independent re-test on another model pair, not a new method.
+
 ## Compared with OneTriangle's published results
 
 Not a head-to-head: different GPUs, prompts and question sets. Their figures are from their

@@ -1,0 +1,33 @@
+test docs 72
+rms(k/gamma): real keys 1 by construction, mapped keys 0.940, lowest layer 0.894
+K: R2 0.766, spread kept (variance ratio) 0.759
+V: R2 0.646, spread kept (variance ratio) 0.641
+KL plain map                    0.113  change +0.0000 +- 0.0000
+KL scale                        0.083  change -0.0300 +- 0.0099
+KL sphere                       0.075  change -0.0384 +- 0.0108
+KL sphere, shuffled (control)   0.089  change -0.0241 +- 0.0100
+
+codes found @ 4096 (n=50, 238s)
+  plain map                    0.22   won 0, lost 0
+  scale                        0.98   won 38, lost 0
+  sphere                       1.00   won 39, lost 0
+  sphere, shuffled (control)   0.90   won 35, lost 1
+
+codes found @ 8192 (n=30, 283s)
+  plain map                    0.13   won 0, lost 0
+  scale                        0.93   won 24, lost 0
+  sphere                       1.00   won 26, lost 0
+  sphere, shuffled (control)   0.87   won 22, lost 0
+
+ARC-Challenge (n=300)
+  plain map                    55.3   change +0.0 +- 0.0
+  scale                        54.0   change -1.3 +- 2.6
+  sphere                       53.0   change -2.3 +- 3.0
+  sphere, shuffled (control)   54.0   change -1.3 +- 3.3
+
+RACE-high (n=300)
+  plain map                    61.7   change +0.0 +- 0.0
+  scale                        65.0   change +3.3 +- 3.6
+  sphere                       64.7   change +3.0 +- 3.7
+  sphere, shuffled (control)   62.0   change +0.3 +- 3.3
+.venv/bin/python -u manifold.py test  67.30s user 173.47s system 29% cpu 13:33.95 total

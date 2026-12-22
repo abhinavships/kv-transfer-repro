@@ -1,0 +1,19 @@
+dev docs 72
+rms(k/gamma): real keys 1 by construction, mapped keys 0.939, lowest layer 0.894
+K: R2 0.764, spread kept (variance ratio) 0.759
+V: R2 0.641, spread kept (variance ratio) 0.639
+KL plain map                    0.185  change +0.0000 +- 0.0000
+KL scale                        0.133  change -0.0524 +- 0.0301
+KL OT                           5.685  change +5.5003 +- 0.2775
+KL sphere                       0.117  change -0.0677 +- 0.0353
+KL sphere, shuffled (control)   0.138  change -0.0466 +- 0.0315
+KL sphere + scaled values       0.106  change -0.0791 +- 0.0438
+
+codes found @ 4096 (n=24, 114s)
+  plain map                    0.46   won 0, lost 0
+  scale                        0.96   won 12, lost 0
+  OT                           0.00   won 0, lost 11
+  sphere                       1.00   won 13, lost 0
+  sphere, shuffled (control)   0.92   won 12, lost 1
+  sphere + scaled values       1.00   won 13, lost 0
+.venv/bin/python -u manifold.py dev  11.07s user 24.20s system 21% cpu 2:41.04 total

@@ -1,0 +1,104 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+06:43:44 loaded cuda
+06:43:54 resize factor per head: mean 1.150, range 1.012 to 1.491
+06:44:02 heads (layer, head): [[23, 13], [12, 25], [24, 19], [21, 5], [16, 35], [24, 16], [21, 7], [12, 27], [24, 0], [24, 1], [23, 10], [24, 17], [25, 35], [16, 37], [18, 0], [21, 8]]
+06:44:02 self-check: gap to native 2.126 before, 0.079 re-reading all; restored True
+06:44:34   first word, 8192 tokens: native 14B                   1886.9 ms  1.00x
+06:44:34   first word, 8192 tokens: small 1.7B alone              306.8 ms  6.15x
+06:44:34   first word, 8192 tokens: transfer                      516.7 ms  3.65x
+06:44:34   first word, 8192 tokens: only keyword                  227.2 ms  8.30x
+06:44:34   first word, 8192 tokens: only SP                       819.6 ms  2.30x
+06:44:34   first word, 8192 tokens: reread own                    934.6 ms  2.02x
+06:44:34   first word, 8192 tokens: reread own, next question     421.4 ms  4.48x
+06:44:37 scored MuSiQue 8K 0/200
+06:47:48 scored MuSiQue 8K 20/200
+06:50:45 scored MuSiQue 8K 40/200
+06:53:36 scored MuSiQue 8K 60/200
+06:56:56 scored MuSiQue 8K 80/200
+06:59:55 scored MuSiQue 8K 100/200
+07:03:08 scored MuSiQue 8K 120/200
+07:06:08 scored MuSiQue 8K 140/200
+07:09:10 scored MuSiQue 8K 160/200
+07:12:16 scored MuSiQue 8K 180/200
+07:15:23   MuSiQue 8K native 14B                34.5  vs transfer +17.0 +- 7.1  vs native  +0.0 +- 0.0
+07:15:23   MuSiQue 8K transfer                  17.5  vs transfer  +0.0 +- 0.0  vs native -17.0 +- 7.1
+07:15:23   MuSiQue 8K transfer, resized keys    19.5  vs transfer  +2.0 +- 4.4  vs native -15.0 +- 6.2
+07:15:23   MuSiQue 8K small 1.7B alone          18.5  vs transfer  +1.0 +- 6.5  vs native -16.0 +- 7.1
+07:15:23   MuSiQue 8K 14B, no document           3.5  vs transfer -14.0 +- 5.0  vs native -31.0 +- 6.6
+07:15:23   MuSiQue 8K only keyword              26.5  vs transfer  +9.0 +- 6.2  vs native  -8.0 +- 6.7
+07:15:23   MuSiQue 8K reread keyword            30.0  vs transfer +12.5 +- 6.2  vs native  -4.5 +- 5.4
+07:15:23   MuSiQue 8K only SP                   32.0  vs transfer +14.5 +- 6.7  vs native  -2.5 +- 5.6
+07:15:23   MuSiQue 8K reread SP                 35.5  vs transfer +18.0 +- 6.8  vs native  +1.0 +- 4.8
+07:15:23   MuSiQue 8K only own                  34.5  vs transfer +17.0 +- 7.1  vs native  +0.0 +- 6.5
+07:15:23   MuSiQue 8K reread own                37.5  vs transfer +20.0 +- 6.9  vs native  +3.0 +- 5.2
+07:15:23   MuSiQue 8K reread random             18.5  vs transfer  +1.0 +- 4.4  vs native -16.0 +- 6.7
+07:15:23   MuSiQue 8K n=200 groups=200  M1 reread own vs transfer +20.0 +- 6.9  M2 vs best only (only own)  +3.0 +- 6.0
+SWITCHED to the resumable script
+07:15:44 loaded cuda
+07:15:54 resize factor per head: mean 1.150, range 1.012 to 1.491
+07:16:02 heads (layer, head): [[23, 13], [12, 25], [24, 19], [21, 5], [16, 35], [24, 16], [21, 7], [12, 27], [24, 0], [24, 1], [23, 10], [24, 17], [25, 35], [16, 37], [18, 0], [21, 8]]
+07:16:02 self-check: gap to native 2.126 before, 0.079 re-reading all; restored True
+07:16:03   first word, 8192 tokens: native 14B                   1886.9 ms  1.00x
+07:16:03   first word, 8192 tokens: small 1.7B alone              306.8 ms  6.15x
+07:16:03   first word, 8192 tokens: transfer                      516.7 ms  3.65x
+07:16:03   first word, 8192 tokens: only keyword                  227.2 ms  8.30x
+07:16:03   first word, 8192 tokens: only SP                       819.6 ms  2.30x
+07:16:03   first word, 8192 tokens: reread own                    934.6 ms  2.02x
+07:16:03   first word, 8192 tokens: reread own, next question     421.4 ms  4.48x
+07:16:06 MuSiQue 8K already done
+07:16:07 scored linked facts 8K 0/60
+07:19:30 scored linked facts 8K 20/60
+07:22:58 scored linked facts 8K 40/60
+07:26:26   linked facts 8K native 14B                11.7  vs transfer  +6.7 +- 10.3  vs native  +0.0 +- 0.0
+07:26:26   linked facts 8K transfer                   5.0  vs transfer  +0.0 +- 0.0  vs native  -6.7 +- 10.3
+07:26:26   linked facts 8K transfer, resized keys     5.0  vs transfer  +0.0 +- 4.7  vs native  -6.7 +- 10.3
+07:26:26   linked facts 8K small 1.7B alone           1.7  vs transfer  -3.3 +- 6.5  vs native -10.0 +- 9.0
+07:26:26   linked facts 8K 14B, no document           0.0  vs transfer  -5.0 +- 5.6  vs native -11.7 +- 8.2
+07:26:26   linked facts 8K only keyword              10.0  vs transfer  +5.0 +- 8.6  vs native  -1.7 +- 11.9
+07:26:26   linked facts 8K reread keyword             3.3  vs transfer  -1.7 +- 7.4  vs native  -8.3 +- 9.7
+07:26:26   linked facts 8K only SP                   18.3  vs transfer +13.3 +- 10.9  vs native  +6.7 +- 13.1
+07:26:26   linked facts 8K reread SP                  6.7  vs transfer  +1.7 +- 8.7  vs native  -5.0 +- 10.9
+07:26:26   linked facts 8K only own                  28.3  vs transfer +23.3 +- 12.6  vs native +16.7 +- 14.1
+07:26:26   linked facts 8K reread own                 3.3  vs transfer  -1.7 +- 7.4  vs native  -8.3 +- 9.7
+07:26:26   linked facts 8K reread random              6.7  vs transfer  +1.7 +- 8.7  vs native  -5.0 +- 9.8
+07:26:26   linked facts 8K n=60 groups=60  M1 reread own vs transfer  -1.7 +- 7.4  M2 vs best only (only own) -25.0 +- 11.0
+07:26:26 scored ARC 0/1172
+07:28:14 scored ARC 200/1172
+07:30:02 scored ARC 400/1172
+07:31:49 scored ARC 600/1172
+07:33:40 scored ARC 800/1172
+07:35:31 scored ARC 1000/1172
+07:37:06   ARC transfer                  46.6  vs transfer  +0.0 +- 0.0
+07:37:06   ARC transfer, resized keys    47.4  vs transfer  +0.9 +- 1.3
+07:37:07 scored QuALITY part 1 article 0/115, 0 questions
+07:41:08 scored QuALITY part 1 article 10/115, 80 questions
+07:44:51 scored QuALITY part 1 article 20/115, 160 questions
+07:48:38 scored QuALITY part 1 article 30/115, 240 questions
+07:52:32 scored QuALITY part 1 article 40/115, 320 questions
+07:56:21 scored QuALITY part 1 article 50/115, 400 questions
+08:00:15 scored QuALITY part 1 article 60/115, 480 questions
+08:04:13 scored QuALITY part 1 article 70/115, 560 questions
+08:08:10 scored QuALITY part 1 article 80/115, 640 questions
+08:12:03 scored QuALITY part 1 article 90/115, 720 questions
+08:15:46 scored QuALITY part 1 article 100/115, 800 questions
+08:19:45 scored QuALITY part 1 article 110/115, 880 questions
+08:21:35   QuALITY first 8 per article native 14B                79.2  vs transfer +12.6 +- 2.6  vs native  +0.0 +- 0.0
+08:21:35   QuALITY first 8 per article transfer                  66.6  vs transfer  +0.0 +- 0.0  vs native -12.6 +- 2.6
+08:21:35   QuALITY first 8 per article transfer, resized keys    70.3  vs transfer  +3.7 +- 1.6  vs native  -8.9 +- 2.5
+08:21:35   QuALITY first 8 per article small 1.7B alone          59.1  vs transfer  -7.5 +- 3.8  vs native -20.1 +- 3.7
+08:21:35   QuALITY first 8 per article 14B, no document          44.9  vs transfer -21.7 +- 3.9  vs native -34.3 +- 3.7
+08:21:35   QuALITY first 8 per article only keyword              70.5  vs transfer  +3.9 +- 3.0  vs native  -8.7 +- 2.8
+08:21:35   QuALITY first 8 per article reread keyword            74.8  vs transfer  +8.2 +- 2.6  vs native  -4.5 +- 2.2
+08:21:35   QuALITY first 8 per article only SP                   66.1  vs transfer  -0.5 +- 3.1  vs native -13.2 +- 3.0
+08:21:35   QuALITY first 8 per article reread SP                 72.6  vs transfer  +6.0 +- 2.6  vs native  -6.6 +- 2.3
+08:21:35   QuALITY first 8 per article only own                  77.3  vs transfer +10.7 +- 2.9  vs native  -2.0 +- 2.3
+08:21:35   QuALITY first 8 per article reread own                78.3  vs transfer +11.6 +- 2.6  vs native  -1.0 +- 1.7
+08:21:35   QuALITY first 8 per article reread random             72.0  vs transfer  +5.3 +- 2.5  vs native  -7.3 +- 2.3
+08:21:35   QuALITY first 8 per article n=920 groups=115  M1 reread own vs transfer +11.6 +- 2.6  M2 vs best only (only own)  +1.0 +- 1.9
+08:21:35 scored QuALITY part 2 article 0/115, 920 questions
+08:26:41 scored QuALITY part 2 article 10/115, 1023 questions
+08:31:10 scored QuALITY part 2 article 20/115, 1121 questions
+08:35:57 scored QuALITY part 2 article 30/115, 1224 questions
+08:40:58 scored QuALITY part 2 article 40/115, 1329 questions
+08:45:42 scored QuALITY part 2 article 50/115, 1429 questions
+08:50:05 scored QuALITY part 2 article 60/115, 1519 questions
